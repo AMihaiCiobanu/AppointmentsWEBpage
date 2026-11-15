@@ -128,7 +128,7 @@
         <div class="container">
             <h1 class="section-title" data-i18n="pp_page_title">Privacy Policy – Appointments &amp; Reports</h1>
             <p class="section-subtitle" style="max-width: 720px;" data-i18n="pp_subtitle">
-                Last updated: April 2026. This policy covers the Appointments &amp; Reports app (iOS/iPadOS &amp;
+                Last updated: November 2026. This policy covers the Appointments &amp; Reports app (iOS/iPadOS &amp;
                 Android) and this website.
             </p>
 
@@ -149,6 +149,7 @@
                     <li data-i18n="pp_2_li3">Financial records: income entries and expenses you add manually.</li>
                     <li data-i18n="pp_2_li4">Settings: your preferences, working hours, reminder configurations, and
                         service catalogue.</li>
+                    <li data-i18n="pp_2_li5">Device data for booking alerts: a push notification token, your in-app language and your time zone — only while online booking is switched on (see Section 3).</li>
                 </ul>
                 <p data-i18n="pp_2_note">All of this data is created by you and belongs to you. When cloud sync is
                     disabled, all data stays on
@@ -176,10 +177,10 @@
                 <h3 style="font-size: 1rem; margin-top: 1rem; margin-bottom: 0.5rem;" data-i18n="pp_3_notif_h">
                     Notifications</h3>
                 <ul>
-                    <li data-i18n="pp_3_notif_li1">Used to send appointment reminders and birthday notifications you
-                        configure.</li>
+                    <li data-i18n="pp_3_notif_li1">Used to send appointment reminders and birthday notifications you configure, and to alert you when a client submits an online booking request.</li>
                     <li data-i18n="pp_3_notif_li2">You can disable notifications at any time from your device settings.
                     </li>
+                    <li data-i18n="pp_3_notif_li3">For booking alerts, the app registers your device with Firebase Cloud Messaging and stores a push token, your in-app language and your device's time zone in your Firebase account. This happens only while online booking is switched on, and the token is deleted when you switch online booking or cloud backup off, sign out, or delete your account.</li>
                 </ul>
             </div>
 
@@ -200,15 +201,14 @@
                 <h2 data-i18n="pp_5_h">5. Third-party services</h2>
                 <p data-i18n="pp_5_intro">The app uses the following services:</p>
                 <ul>
-                    <li data-i18n="pp_5_li1">Google Sign-In / Firebase — for optional authentication and cloud sync.
-                        Subject to Google's
-                        Privacy Policy.</li>
-                    <li data-i18n="pp_5_li2">Sign in with Apple (iOS only) — for optional authentication via Apple ID.
+                    <li data-i18n="pp_5_li1">Google Sign-In / Firebase — for authentication, cloud sync and push notifications (Firebase Cloud Messaging). Subject to Google's Privacy Policy.</li>
+                    <li data-i18n="pp_5_li2">Sign in with Apple (iOS only) — for authentication via Apple ID.
                         Subject to Apple's
                         Privacy Policy.</li>
                     <li data-i18n="pp_5_li3">Formspree (Formspree Inc., USA) — used to process sign-up requests
                         submitted via the website
                         contact form. Subject to Formspree's Privacy Policy.</li>
+                    <li data-i18n="pp_5_li4">Apple Push Notification service — delivers booking alerts to your iPhone or iPad. Subject to Apple's Privacy Policy.</li>
                 </ul>
                 <p data-i18n="pp_5_note">No advertising SDKs or data brokers are used.</p>
             </div>
@@ -230,7 +230,7 @@
                     processor on behalf of the business owner (data controller) for this data. The business owner is
                     responsible for informing their clients about how their data is used. The legal basis for this
                     processing is the performance of a contract (scheduling the requested appointment) under GDPR Art.
-                    6(1)(b). This data is retained until the business owner deletes it from the app.</p>
+                    6(1)(b). This data is retained until the business owner deletes it from the app. When a request is submitted, the business owner receives a push notification containing the client's name, the selected service and the date and time. It is delivered through Firebase Cloud Messaging (Google) and, on Apple devices, the Apple Push Notification service.</p>
             </div>
 
             <div class="text-block">
@@ -238,9 +238,7 @@
                 <ul>
                     <li data-i18n-html="pp_6_li1">We do <strong>NOT</strong> sell your data to anyone.</li>
                     <li data-i18n-html="pp_6_li2">We do <strong>NOT</strong> show ads.</li>
-                    <li data-i18n-html="pp_6_li3">We do <strong>NOT</strong> share your data with third parties beyond
-                        Firebase (cloud sync) and
-                        Formspree (website contact form).</li>
+                    <li data-i18n-html="pp_6_li3">We do <strong>NOT</strong> share your data with third parties beyond Firebase (cloud sync and push notifications), Apple (delivery of push notifications on Apple devices) and Formspree (website contact form).</li>
                     <li data-i18n-html="pp_6_li4">We do <strong>NOT</strong> have access to your appointments, clients,
                         or financial records.</li>
                 </ul>
