@@ -53,6 +53,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Privacy Policy",
   "footer_terms": "Terms & Conditions",
+  "footer_getapp": "Get your own booking page with Appointments & Reports",
   "lang_selector_label": "Language"
  },
  "ro": {
@@ -108,6 +109,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Politică de confidențialitate",
   "footer_terms": "Termeni și condiții",
+  "footer_getapp": "Obține-ți propria pagină de programări cu Appointments & Reports",
   "lang_selector_label": "Limbă"
  },
  "es": {
@@ -163,6 +165,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Política de privacidad",
   "footer_terms": "Términos y condiciones",
+  "footer_getapp": "Crea tu propia página de reservas con Appointments & Reports",
   "lang_selector_label": "Idioma"
  },
  "fr": {
@@ -218,6 +221,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Politique de confidentialité",
   "footer_terms": "Conditions générales d'utilisation",
+  "footer_getapp": "Créez votre propre page de réservation avec Appointments & Reports",
   "lang_selector_label": "Langue"
  },
  "it": {
@@ -273,6 +277,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Informativa sulla privacy",
   "footer_terms": "Termini e condizioni",
+  "footer_getapp": "Crea la tua pagina di prenotazione con Appointments & Reports",
   "lang_selector_label": "Lingua"
  },
  "pt": {
@@ -328,6 +333,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Política de Privacidade",
   "footer_terms": "Termos e Condições",
+  "footer_getapp": "Crie a sua própria página de marcações com Appointments & Reports",
   "lang_selector_label": "Idioma"
  },
  "bg": {
@@ -383,6 +389,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "мин",
   "footer_privacy": "Политика за поверителност",
   "footer_terms": "Общи условия",
+  "footer_getapp": "Създай своя страница за резервации с Appointments & Reports",
   "lang_selector_label": "Език"
  },
  "pl": {
@@ -438,6 +445,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Polityka prywatności",
   "footer_terms": "Regulamin",
+  "footer_getapp": "Stwórz własną stronę rezerwacji z Appointments & Reports",
   "lang_selector_label": "Język"
  },
  "tr": {
@@ -493,6 +501,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "dk",
   "footer_privacy": "Gizlilik politikası",
   "footer_terms": "Şartlar ve koşullar",
+  "footer_getapp": "Appointments & Reports ile kendi rezervasyon sayfanı oluştur",
   "lang_selector_label": "Dil"
  },
  "ru": {
@@ -548,6 +557,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "мин",
   "footer_privacy": "Политика конфиденциальности",
   "footer_terms": "Условия использования",
+  "footer_getapp": "Создайте свою страницу записи с Appointments & Reports",
   "lang_selector_label": "Язык"
  }
 };

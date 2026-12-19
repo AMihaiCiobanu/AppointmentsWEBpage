@@ -747,3 +747,8 @@ html.embedded .container {
 html.embedded .header {
   display: none;
 }
+
+.footer-getapp {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
