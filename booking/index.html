@@ -227,6 +227,20 @@
       </svg>
       @appointmentsapp
     </a>
+    <p class="footer-get-app">
+      <a id="get-app-link" href="https://appointmentsapps.com/?utm_source=booking&amp;utm_medium=footer"
+        target="_blank" rel="noopener" data-i18n="footer_get_app">Work by appointment? Get Appointments &amp; Reports for free</a>
+    </p>
+    <script>
+      // Send each visitor straight to their own store; the campaign tags show bookings-page installs in ASC and Play.
+      (function () {
+        var a = document.getElementById('get-app-link');
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (isIOS) a.href = 'https://apps.apple.com/app/apple-store/id6763657782?pt=128826217&ct=booking_page&mt=8';
+        else if (/Android/.test(ua)) a.href = 'https://play.google.com/store/apps/details?id=com.AmihaiCiobanu.appointmenstreports&referrer=utm_source%3Dbooking_page%26utm_medium%3Dfooter';
+      })();
+    </script>
     <p>© 2026 SOFTAPPS S.R.L. &nbsp;·&nbsp; <a href="https://appointmentsapps.com/terms.html" target="_blank"
         rel="noopener" data-i18n="footer_terms">Terms &amp; Conditions</a> &nbsp;·&nbsp; <a
         href="https://appointmentsapps.com/privacy-policy.html" target="_blank" rel="noopener"

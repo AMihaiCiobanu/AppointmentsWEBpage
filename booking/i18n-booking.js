@@ -53,6 +53,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Privacy Policy",
   "footer_terms": "Terms & Conditions",
+  "footer_get_app": "Work by appointment? Get Appointments & Reports for free",
   "lang_selector_label": "Language"
  },
  "ro": {
@@ -108,6 +109,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Politică de confidențialitate",
   "footer_terms": "Termeni și condiții",
+  "footer_get_app": "Lucrezi cu programări? Descarcă gratuit Appointments & Reports",
   "lang_selector_label": "Limbă"
  },
  "es": {
@@ -163,6 +165,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Política de privacidad",
   "footer_terms": "Términos y condiciones",
+  "footer_get_app": "¿Trabajas con citas? Descarga gratis Appointments & Reports",
   "lang_selector_label": "Idioma"
  },
  "fr": {
@@ -218,6 +221,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Politique de confidentialité",
   "footer_terms": "Conditions générales d'utilisation",
+  "footer_get_app": "Vous travaillez sur rendez-vous ? Téléchargez gratuitement Appointments & Reports",
   "lang_selector_label": "Langue"
  },
  "it": {
@@ -273,6 +277,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Informativa sulla privacy",
   "footer_terms": "Termini e condizioni",
+  "footer_get_app": "Lavori su appuntamento? Scarica gratis Appointments & Reports",
   "lang_selector_label": "Lingua"
  },
  "pt": {
@@ -328,6 +333,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Política de Privacidade",
   "footer_terms": "Termos e Condições",
+  "footer_get_app": "Trabalha com agendamentos? Baixe grátis o Appointments & Reports",
   "lang_selector_label": "Idioma"
  },
  "bg": {
@@ -383,6 +389,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "мин",
   "footer_privacy": "Политика за поверителност",
   "footer_terms": "Общи условия",
+  "footer_get_app": "Работите с часове? Изтеглете безплатно Appointments & Reports",
   "lang_selector_label": "Език"
  },
  "pl": {
@@ -438,6 +445,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "min",
   "footer_privacy": "Polityka prywatności",
   "footer_terms": "Regulamin",
+  "footer_get_app": "Pracujesz na wizyty? Pobierz za darmo Appointments & Reports",
   "lang_selector_label": "Język"
  },
  "tr": {
@@ -493,6 +501,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "dk",
   "footer_privacy": "Gizlilik politikası",
   "footer_terms": "Şartlar ve koşullar",
+  "footer_get_app": "Randevuyla mı çalışıyorsunuz? Appointments & Reports'u ücretsiz indirin",
   "lang_selector_label": "Dil"
  },
  "ru": {
@@ -548,6 +557,7 @@ const TRANSLATIONS = {
   "booking_minutes_suffix": "мин",
   "footer_privacy": "Политика конфиденциальности",
   "footer_terms": "Условия использования",
+  "footer_get_app": "Работаете по записи? Скачайте Appointments & Reports бесплатно",
   "lang_selector_label": "Язык"
  }
 };
