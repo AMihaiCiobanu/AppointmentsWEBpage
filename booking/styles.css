@@ -573,6 +573,11 @@ body {
   margin-bottom: 8px;
 }
 
+.footer-get-app {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
 .footer-madeby {
   margin-top: 14px;
   opacity: 0.8;
