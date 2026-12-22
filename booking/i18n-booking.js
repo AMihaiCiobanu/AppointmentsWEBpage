@@ -627,6 +627,12 @@ function applyLang(lang) {
     if (t[key] !== undefined) el.setAttribute('alt', t[key]);
   });
 
+  // Official store badges are images, one file per language
+  document.querySelectorAll('img[src*="assets/badges/"]').forEach(el => {
+    const src = el.getAttribute('src').replace(/-[a-z]{2}\.(png|svg)$/, `-${lang}.$1`);
+    if (src !== el.getAttribute('src')) el.setAttribute('src', src);
+  });
+
   document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
     const key = el.dataset.i18nAriaLabel;
     if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);

@@ -257,8 +257,10 @@ def apply_attr_i18n(html: str, t: dict, data_suffix: str, html_attr: str) -> str
         if key not in t:
             return tag
         val = html_lib.escape(t[key])
-        if re.search(html_attr + r'="[^"]*"', tag):
-            return re.sub(html_attr + r'="[^"]*"', f'{html_attr}="{val}"', tag)
+        # (?<![\w-]) so that alt= does not also match inside data-i18n-alt=
+        pattern = r'(?<![\w-])' + html_attr + r'="[^"]*"'
+        if re.search(pattern, tag):
+            return re.sub(pattern, lambda _: f'{html_attr}="{val}"', tag)
         # Attribute not present yet — add it before the closing >
         return tag[:-1] + f' {html_attr}="{val}">'
     return re.sub(
@@ -341,6 +343,8 @@ def build():
         html = update_head_full(html, lang, t)
         html = add_lang_boot_script(html, lang)
         html = apply_all_translations(html, t)
+        # Official store badges: one image per language
+        html = re.sub(r'(assets/badges/[a-z-]+)-en\.(png|svg)', rf'\1-{lang}.\2', html)
         # i18n.js loads after the page, so the language button carries its code already.
         html = html.replace('<span id="lang-btn-label">EN</span>', f'<span id="lang-btn-label">{lang.upper()}</span>')
 

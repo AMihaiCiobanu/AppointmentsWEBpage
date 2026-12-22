@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="apple-itunes-app" content="app-id=6763657782">
     <title>Appointments &amp; Reports | Записи и финансы для любого специалиста</title>
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css?v=2">
+    <link rel="stylesheet" href="/home.css?v=2">
     <link rel="icon" type="image/png" href="/assets/appIcon.png">
 
     <!-- SEO -->
@@ -70,7 +72,7 @@
             var saved;
             try { saved = localStorage.getItem('theme'); } catch (_) { }
             var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            var theme = saved || 'dark';
+            var theme = saved || (prefersDark ? 'dark' : 'light');
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -90,6 +92,12 @@
                 </div>
                 <span data-i18n="brand_name">Appointments &amp; Reports</span>
             </a>
+
+            <nav class="home-links">
+                <a href="#features" data-i18n="nav_features">Возможности</a>
+                <a href="#reports" data-i18n="ipad_tab_reports">Отчёты</a>
+                <a href="#pricing" data-i18n="nav_pricing">Цены</a>
+            </nav>
 
             <div class="header-controls">
                 <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode"></button>
@@ -139,7 +147,6 @@
                     <div class="nav-menu-dropdown" id="nav-menu-dropdown">
                         <a href="#online-booking" class="nav-menu-item" data-i18n="nav_online_booking">Онлайн-запись</a>
                         <a href="#how-it-works" class="nav-menu-item" data-i18n="nav_how_it_works">Как это работает</a>
-                        <a href="#tour" class="nav-menu-item" data-i18n="nav_tour">Обзор приложения</a>
                         <a href="#features" class="nav-menu-item" data-i18n="nav_features">Возможности</a>
                         <a href="#pricing" class="nav-menu-item" data-i18n="nav_pricing">Цены</a>
                         <a href="#faq" class="nav-menu-item" data-i18n="nav_faq">Вопросы</a>
@@ -170,137 +177,104 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <div class="hero-badge-row">
-                    <span class="badge badge-free-forever" data-i18n="badge_free">Бесплатно навсегда</span>
-                </div>
-
-                <h1><span data-i18n="hero_h1_line1">Знаете ли вы, сколько заработали в прошлом месяце?</span><br><span
-                        class="gradient-text" data-i18n="hero_h1_gradient">Большинство специалистов — нет.</span></h1>
-
+    <main>
+    <!-- Hero -->
+    <section class="band band-hero">
+        <div class="container">
+            <div class="hero-text">
+                <h1 data-i18n="hero_h1_line1">Знаете ли вы, сколько заработали в прошлом месяце?</h1>
+                <p class="lead" data-i18n="hero_h1_gradient">Большинство специалистов — нет.</p>
                 <p data-i18n="hero_p">Appointments &amp; Reports автоматически отслеживает расписание, клиентов и финансы — чтобы вы всегда точно знали, как идут дела. Для парикмахеров, врачей, механиков, тренеров и всех, кто работает по записи.</p>
-
-                <div class="hero-trust">
-                    <span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span data-i18n="hero_trust_1">Никаких скрытых платежей</span>
-                    </span>
-                    <span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span data-i18n="hero_trust_2">0% комиссии на записи</span>
-                    </span>
-                    <span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span data-i18n="hero_trust_3">Отмена в любое время</span>
-                    </span>
+                <div class="stores">
+                    <a href="https://play.google.com/store/apps/details?id=com.AmihaiCiobanu.appointmenstreports&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding" class="store-badge" target="_blank" rel="noopener noreferrer"><img src="/assets/badges/google-play-ru.png" alt="Скачать из Google Play" data-i18n-alt="badge_google_play" width="564" height="168"></a>
+                    <a href="https://apps.apple.com/app/apple-store/id6763657782?pt=128826217&amp;ct=website&amp;mt=8" class="store-badge" target="_blank" rel="noopener noreferrer"><img src="/assets/badges/app-store-ru.svg" alt="Загрузите в App Store" data-i18n-alt="badge_app_store" width="120" height="40"></a>
                 </div>
+                <p class="trust"><span data-i18n="badge_free">Бесплатно навсегда</span> · <span data-i18n="hero_trust_1">Никаких скрытых платежей</span> · <span data-i18n="hero_trust_2">0% комиссии на записи</span> · <span data-i18n="hero_trust_3">Отмена в любое время</span></p>
+            </div>
+            <div class="hero-phone"><div class="phone "><img src="/assets/app/home-calendar-light.webp" class="theme-img-light" alt="Скриншот — Календарь записей" data-i18n-alt="alt_calendar" width="660" height="1434" loading="lazy"><img src="/assets/app/home-calendar-dark.webp" class="theme-img-dark" alt="Скриншот — Календарь записей" data-i18n-alt="alt_calendar" width="660" height="1434" loading="lazy"></div></div>
+        </div>
+    </section>
 
-                <div class="btn-group">
-                    <a href="https://play.google.com/store/apps/details?id=com.AmihaiCiobanu.appointmenstreports&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding"
-                        class="google-play-badge btn-pulse" target="_blank" rel="noopener noreferrer">
-                        <svg width="22" height="24" viewBox="0 0 512 512">
-                            <path
-                                d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l2.7 1.5 247.2-247v-5.8L47 0zm425 222.9l-58.1-33.6-65.2 65.2 65.2 65.2 58.5-33.6c16.7-9.3 16.7-24.5-.4-33.2zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" />
-                        </svg>
-                        <div class="google-play-badge-text">
-                            <span data-i18n="googleplay_line1">Доступно в</span>
-                            <span>Google Play</span>
-                        </div>
-                    </a>
-                    <a href="https://apps.apple.com/app/apple-store/id6763657782?pt=128826217&amp;ct=website&amp;mt=8"
-                        class="google-play-badge btn-pulse" target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 814 1000" width="20" height="24">
-                            <path fill="white"
-                                d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 71 0 130.3 46.5 174.7 46.5 42.8 0 109.8-49.1 188.7-49.1 30.3 0 132.6 2.6 199.5 99.7zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z" />
-                        </svg>
-                        <div class="google-play-badge-text">
-                            <span data-i18n="appstore_line1">Загрузить в</span>
-                            <span>App Store</span>
-                        </div>
-                    </a>
+    <!-- Four questions, answered with sample data -->
+    <section class="band ">
+        <div class="container">
+            <h2 data-i18n="pain_title">Четыре вопроса, на которые вы должны знать ответ — но, скорее всего, не знаете.</h2>
+            <p class="sub" data-i18n="pain_intro">Большинство специалистов ведут бизнес «на ощупь».</p>
+            <div class="cards-2">
+                <div class="card qa">
+                    <span class="ico c-lilac"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+                    <h3 data-i18n="pain_01_h3">Сколько клиентов не пришло в прошлом месяце?</h3>
+                    <p data-i18n="pain_01_p">И сколько денег вы потеряли из-за пропущенных записей?</p>
+                    <p class="answer"><span data-i18n="pain_ans1">Потеряно из-за неявок, 2026</span> <strong class="bad">1.310 €</strong></p>
+                </div>
+                <div class="card qa">
+                    <span class="ico c-mint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                    <h3 data-i18n="pain_02_h3">Какова ваша чистая прибыль за прошлый месяц?</h3>
+                    <p data-i18n="pain_02_p">После аренды, расходников и всех затрат — что у вас осталось?</p>
+                    <p class="answer"><span data-i18n="pain_ans2">Прибыль, май</span> <strong class="good">11.323 €</strong></p>
+                </div>
+                <div class="card qa">
+                    <span class="ico c-sky"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+                    <h3 data-i18n="pain_03_h3">Вы зарабатываете больше или меньше, чем 6 месяцев назад?</h3>
+                    <p data-i18n="pain_03_p">Ваш бизнес растёт? Падает? Стоит на месте? Вы точно знаете?</p>
+                    <p class="answer"><span data-i18n="pain_ans3">Май по сравнению с апрелем</span> <strong class="good">↑ 2.569 €</strong></p>
+                </div>
+                <div class="card qa">
+                    <span class="ico c-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.500 4.400 1.100 6.200L12 17.300 6.400 20.200l1.100-6.200L3 9.600l6.200-.9z"/></svg></span>
+                    <h3 data-i18n="pain_04_h3">Кто из клиентов приходит чаще всего?</h3>
+                    <p data-i18n="pain_04_p">Кто в топ-5? Кто постоянно отменяет? Кому стоит уделить приоритет?</p>
+                    <p class="answer"><span>Gomez Linda</span> <strong data-i18n="pain_ans4">16 визитов</strong></p>
                 </div>
             </div>
-
-            <div class="hero-visual">
-                <div class="phone-frame hero-phone-back" aria-hidden="true">
-                    <img src="/assets/app/phone-report-year.jpg" alt="" width="660" height="1434" loading="lazy">
-                </div>
-                <div class="iphone-mockup hero-phone-main">
-                    <div class="screen">
-                        <img src="/assets/app/phone-calendar.jpg" alt="Скриншот — Календарь записей"
-                            data-i18n-alt="Скриншот — Календарь записей" class="iphone-screenshot" width="660" height="1434">
-                    </div>
-                </div>
-                <div class="hero-float hero-float-1" aria-hidden="true">
-                    <span class="hero-float-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                            stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                        </svg>
-                    </span>
-                    <span data-i18n="hero_chip1">Новая заявка на запись</span>
-                </div>
-                <div class="hero-float hero-float-2" aria-hidden="true">
-                    <span class="hero-float-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                            stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                            <polyline points="17 6 23 6 23 12"></polyline>
-                        </svg>
-                    </span>
-                    <span data-i18n="hero_chip2">Прибыль выше, чем в прошлом месяце</span>
-                </div>
+            <div class="after">
+                <div><p class="strong" data-i18n="pain_resolution">Appointments &amp; Reports отвечает на всё это. Каждый день, автоматически, за секунды.</p><p class="note" data-i18n="pain_sample">Пример данных из приложения.</p></div>
+                <a class="btn btn-primary" href="#download" data-i18n="pain_cta">Начать бесплатно</a>
             </div>
         </div>
     </section>
 
-    <!-- Your own web page -->
-    <section id="own-page" class="section-padding bg-surface own-site-section">
-        <div class="container own-site-grid">
-            <div class="own-site-text" data-animate>
-                <span class="badge-new" data-i18n="ownsite_badge">Ваша собственная веб-страница</span>
-                <h2 data-i18n="ownsite_title">Ваша веб-страница, которой вы управляете с телефона</h2>
-                <p data-i18n="ownsite_subtitle">Добавьте к своему бизнесу личную веб-страницу по адресу вида yourbusinessname.appointmentsapps.com или на вашем собственном домене. Услуги, цены и график работы настраиваются в мобильном приложении, а страница обновляется сама. Доступна как платная дополнительная услуга.</p>
-                <ul class="own-site-list">
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span data-i18n="ownsite_b1">Услуги и цены подтягиваются из приложения в реальном времени</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span data-i18n="ownsite_b2">График работы и выходные настраиваются с телефона</span>
-                    </li>
-                    <li>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span data-i18n="ownsite_b3">Клиенты записываются онлайн прямо с вашей страницы</span>
-                    </li>
+    <!-- Online booking and own web page -->
+    <section id="online-booking" class="band band-sky">
+        <div class="container">
+            <div class="split">
+                <div>
+                    <h2 data-i18n="booking_soon_title">Онлайн-запись для ваших клиентов</h2>
+                    <p class="sub" data-i18n="booking_soon_subtitle">Поделитесь личной ссылкой с клиентами — они сами выберут услугу, дату и время. Каждый запрос приходит в приложение, и вы подтверждаете его одним нажатием. Никаких двойных записей, никаких переписок.</p>
+                    <ul class="checks">
+                    <li data-i18n="tour4_li2">Клиенты видят только свободное время — по вашему рабочему графику.</li>
+                    <li data-i18n="tour4_li1">Создавайте несколько ссылок для записи и включайте или выключайте каждую, когда захотите.</li>
+                    <li data-i18n="tour4_li3">Сделайте личную ссылку для одного клиента и отключите её после записи.</li>
                 </ul>
-                <a href="https://yourbusinessname.appointmentsapps.com/designs/builder/" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-accent" data-i18n="ownsite_cta">Посмотреть живой пример</a>
-                <nav class="own-site-demos" aria-labelledby="own-site-demos-title">
-                    <p class="own-site-demos-title" id="own-site-demos-title" data-i18n="ownsite_demos_title">Другие демо-страницы</p>
+                    <a class="btn btn-primary" href="https://appointmentsapps.com/booking?id=3ab7628e-2be5-4ca7-a060-84ee93618f29" target="_blank" rel="noopener noreferrer" data-i18n="booking_try_cta">Попробовать самому</a>
+                </div>
+                <div class="booking-mock" aria-hidden="true">
+                    <p class="url">yourbusinessname.appointmentsapps.com</p>
+                    <div class="booking-mock-body">
+                    <p class="name" data-i18n="ownsite_mock_name">Название вашего бизнеса</p>
+                    <p class="hours" data-i18n="ownsite_mock_hours">Пн–Пт 09:00–18:00</p>
+                    <ul>
+                        <li><span><b data-i18n="mock_s1">Стрижка</b> <span>30′</span></span><b>20 €</b></li>
+                        <li><span><b data-i18n="mock_s2">Маникюр</b> <span>60′</span></span><b>40 €</b></li>
+                        <li><span><b data-i18n="mock_s3">Массаж</b> <span>60′</span></span><b>50 €</b></li>
+                    </ul>
+                    <div class="slots"><span>09:00</span><span>10:00</span><span class="on">11:00</span><span>14:00</span></div>
+                    <span class="book" data-i18n="ownsite_mock_book">Записаться онлайн</span>
+                    </div>
+                </div>
+            </div>
+            <div class="split own-page" id="own-page">
+                <div>
+                    <h2 data-i18n="ownsite_title">Ваша веб-страница, которой вы управляете с телефона</h2>
+                    <p class="sub" data-i18n="ownsite_subtitle">Добавьте к своему бизнесу личную веб-страницу по адресу вида yourbusinessname.appointmentsapps.com или на вашем собственном домене. Услуги, цены и график работы настраиваются в мобильном приложении, а страница обновляется сама. Доступна как платная дополнительная услуга.</p>
+                    <ul class="checks">
+                    <li data-i18n="ownsite_b1">Услуги и цены подтягиваются из приложения в реальном времени</li>
+                    <li data-i18n="ownsite_b2">График работы и выходные настраиваются с телефона</li>
+                    <li data-i18n="ownsite_b3">Клиенты записываются онлайн прямо с вашей страницы</li>
+                </ul>
+                    <a class="btn btn-primary" href="https://yourbusinessname.appointmentsapps.com/designs/builder/" target="_blank" rel="noopener noreferrer" data-i18n="ownsite_cta">Посмотреть живой пример</a>
+                </div>
+                <nav class="demos" aria-labelledby="own-site-demos-title">
+                    <p class="demos-title" id="own-site-demos-title" data-i18n="ownsite_demos_title">Другие демо-страницы</p>
                     <ul>
                         <li><a href="https://yourbusinessname.appointmentsapps.com/designs/builder/" target="_blank" rel="noopener noreferrer" data-i18n="ownsite_demo_builder">Соберите свою страницу</a></li>
                         <li><a href="https://yourbusinessname.appointmentsapps.com/" target="_blank" rel="noopener noreferrer" data-i18n="ownsite_demo_classic">Салон, барбершоп или тренер</a></li>
@@ -315,539 +289,31 @@
                     </ul>
                 </nav>
             </div>
-
-            <div class="own-site-visual" data-animate aria-hidden="true">
-                <div class="own-site-browser">
-                    <div class="own-site-bar">
-                        <span class="own-site-dots"><i></i><i></i><i></i></span>
-                        <span class="own-site-url">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                                stroke-linecap="round" stroke-linejoin="round" width="11" height="11">
-                                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                            </svg>
-                            yourbusinessname.appointmentsapps.com
-                        </span>
-                    </div>
-                    <div class="own-site-page">
-                        <div class="own-site-page-head">
-                            <span class="own-site-logo"></span>
-                            <strong data-i18n="ownsite_mock_name">Название вашего бизнеса</strong>
-                        </div>
-                        <div class="own-site-service"><span class="sk sk-w60"></span><span class="sk sk-pill"></span></div>
-                        <div class="own-site-service"><span class="sk sk-w45"></span><span class="sk sk-pill"></span></div>
-                        <div class="own-site-service"><span class="sk sk-w55"></span><span class="sk sk-pill"></span></div>
-                        <div class="own-site-hours" data-i18n="ownsite_mock_hours">Пн–Пт 09:00–18:00</div>
-                        <span class="own-site-book" data-i18n="ownsite_mock_book">Записаться онлайн</span>
-                    </div>
-                </div>
-                <div class="own-site-phone">
-                    <img src="/assets/app/phone-calendar.jpg" alt="" width="660" height="1434" loading="lazy">
-                </div>
-                <div class="own-site-sync">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-                        stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
-                        <polyline points="23 4 23 10 17 10"></polyline>
-                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-                    </svg>
-                    <span data-i18n="ownsite_sync">Синхронизировано из приложения</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social proof / Stats -->
-    <section class="stats-section">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item" data-animate>
-                    <div class="stat-number" data-count="10">0</div>
-                    <div class="stat-label" data-i18n="stat_label_languages">поддерживаемых языков</div>
-                </div>
-                <div class="stat-item" data-animate>
-                    <div class="stat-number" data-count="20">0</div>
-                    <div class="stat-label" data-i18n="stat_label_currencies">валют</div>
-                </div>
-                <div class="stat-item" data-animate>
-                    <div class="stat-number" data-count="0">0</div>
-                    <div class="stat-label" data-i18n="stat_label_ads">рекламы, никогда</div>
-                </div>
-                <div class="stat-item" data-animate>
-                    <div class="stat-number" data-count="100" data-suffix="%">0%</div>
-                    <div class="stat-label" data-i18n="stat_label_secured">защищено Google</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pain section — 4 questions -->
-    <section class="pain-section">
-        <div class="container">
-            <p class="pain-intro" data-animate data-i18n="pain_intro">Большинство специалистов ведут бизнес «на ощупь».</p>
-            <h2 class="pain-title" data-animate data-i18n="pain_title">Четыре вопроса, на которые вы должны знать ответ — но, скорее всего, не знаете.</h2>
-
-            <div class="pain-grid">
-                <div class="pain-card" data-animate>
-                    <span class="pain-num">01</span>
-                    <div class="pain-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <line x1="19" y1="8" x2="19" y2="14"></line>
-                            <line x1="22" y1="11" x2="16" y2="11"></line>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="pain_01_h3">Сколько клиентов не пришло в прошлом месяце?</h3>
-                    <p data-i18n="pain_01_p">И сколько денег вы потеряли из-за пропущенных записей?</p>
-                    <div class="pain-blur-answer">€ <span>???</span></div>
-                </div>
-
-                <div class="pain-card" data-animate>
-                    <span class="pain-num">02</span>
-                    <div class="pain-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
-                            <line x1="12" y1="1" x2="12" y2="23"></line>
-                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="pain_02_h3">Какова ваша чистая прибыль за прошлый месяц?</h3>
-                    <p data-i18n="pain_02_p">После аренды, расходников и всех затрат — что у вас осталось?</p>
-                    <div class="pain-blur-answer">€ <span>???</span></div>
-                </div>
-
-                <div class="pain-card" data-animate>
-                    <span class="pain-num">03</span>
-                    <div class="pain-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
-                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                            <polyline points="17 6 23 6 23 12"></polyline>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="pain_03_h3">Вы зарабатываете больше или меньше, чем 6 месяцев назад?</h3>
-                    <p data-i18n="pain_03_p">Ваш бизнес растёт? Падает? Стоит на месте? Вы точно знаете?</p>
-                    <div class="pain-blur-answer">↑ ↓ <span>???</span></div>
-                </div>
-
-                <div class="pain-card" data-animate>
-                    <span class="pain-num">04</span>
-                    <div class="pain-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
-                            <polygon
-                                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
-                            </polygon>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="pain_04_h3">Кто из клиентов приходит чаще всего?</h3>
-                    <p data-i18n="pain_04_p">Кто в топ-5? Кто постоянно отменяет? Кому стоит уделить приоритет?</p>
-                    <div class="pain-blur-answer"># <span>???</span></div>
-                </div>
-            </div>
-
-            <div class="pain-resolution" data-animate>
-                <p data-i18n="pain_resolution">Appointments &amp; Reports отвечает на всё это. Каждый день, автоматически, за секунды.</p>
-                <a href="#download" class="btn btn-accent" data-i18n="pain_cta">Начать бесплатно</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Online Booking Teaser -->
-    <section id="online-booking" class="section-padding bg-accent-light">
-        <div class="container text-center">
-            <div class="booking-teaser-card" data-animate>
-                <span class="badge-new" data-i18n="booking_soon_badge">НОВОЕ</span>
-                <h2 class="section-title" data-i18n="booking_soon_title">Онлайн-запись для ваших клиентов</h2>
-                <p class="section-subtitle" data-i18n="booking_soon_subtitle">Поделитесь личной ссылкой с клиентами — они сами выберут услугу, дату и время. Каждый запрос приходит в приложение, и вы подтверждаете его одним нажатием. Никаких двойных записей, никаких переписок.</p>
-
-                <div class="booking-slider" aria-label="Online booking screenshots">
-                    <div class="booking-slider-overflow">
-                        <div class="booking-slider-track">
-                            <div class="booking-slide">
-                                <img src="/assets/app/booking-step1.webp" width="678" height="1434" alt="Step 1 – Select service" loading="lazy">
-                            </div>
-                            <div class="booking-slide">
-                                <img src="/assets/app/booking-step2.webp" width="678" height="1434" alt="Step 2 – Pick date and time" loading="lazy">
-                            </div>
-                            <div class="booking-slide">
-                                <img src="/assets/app/booking-step3.webp" width="678" height="1434" alt="Step 3 – Your details" loading="lazy">
-                            </div>
-                            <div class="booking-slide">
-                                <img src="/assets/app/booking-step4.webp" width="678" height="1434" alt="Booking request sent" loading="lazy">
-                            </div>
-                            <div class="booking-slide">
-                                <img src="/assets/app/booking-step5.webp" width="678" height="1434" alt="Manage booking requests in the app"
-                                    loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="booking-slider-dots" role="tablist">
-                        <button class="slider-dot active" role="tab" aria-label="Slide 1" aria-selected="true"></button>
-                        <button class="slider-dot" role="tab" aria-label="Slide 2" aria-selected="false"></button>
-                        <button class="slider-dot" role="tab" aria-label="Slide 3" aria-selected="false"></button>
-                        <button class="slider-dot" role="tab" aria-label="Slide 4" aria-selected="false"></button>
-                        <button class="slider-dot" role="tab" aria-label="Slide 5" aria-selected="false"></button>
-                    </div>
-                </div>
-                <a href="https://appointmentsapps.com/booking?id=3ab7628e-2be5-4ca7-a060-84ee93618f29" target="_blank"
-                    rel="noopener noreferrer" class="btn btn-accent" data-i18n="booking_try_cta">Попробовать самому</a>
-            </div>
         </div>
     </section>
 
     <!-- How it works -->
-    <section id="how-it-works" class="section-padding bg-alt">
+    <section id="how-it-works" class="band ">
         <div class="container">
-            <h2 class="section-title" data-animate data-i18n="hiw_title">Готово за несколько минут</h2>
-            <p class="section-subtitle" data-animate data-i18n="hiw_subtitle">Никакого обучения. Никакой сложной настройки. Скачайте и начните.</p>
-            <div class="steps-grid">
-                <div class="step" data-animate>
-                    <div class="step-shot">
-                        <img src="/assets/welcomeDark.png" alt="Экран приветствия приложения"
-                            data-i18n-alt="Экран приветствия приложения" loading="lazy" width="1198" height="2531">
-                    </div>
-                    <div class="step-number">1</div>
-                    <h3 data-i18n="step1_h3">Скачайте и войдите</h3>
-                    <p data-i18n="step1_p">Получите приложение в Google Play или App Store. Войдите через Google или Apple одним нажатием — никаких паролей.</p>
-                </div>
-                <div class="step" data-animate>
-                    <div class="step-shot">
-                        <img src="/assets/addServiceStandardDark.png" alt="Добавьте услугу с ценой и длительностью"
-                            data-i18n-alt="Добавьте услугу с ценой и длительностью" loading="lazy" width="1198" height="2531">
-                    </div>
-                    <div class="step-number">2</div>
-                    <h3 data-i18n="step2_h3">Добавьте услуги и клиентов</h3>
-                    <p data-i18n="step2_p">Настройте предлагаемые услуги с ценами и продолжительностью. Импортируйте клиентов из контактов одним нажатием.</p>
-                </div>
-                <div class="step" data-animate>
-                    <div class="step-shot">
-                        <img src="/assets/addAppointmentDark.png" alt="Создайте новую запись"
-                            data-i18n-alt="Создайте новую запись" loading="lazy" width="1198" height="2531">
-                    </div>
-                    <div class="step-number">3</div>
-                    <h3 data-i18n="step3_h3">Записывайте, отслеживайте, развивайтесь</h3>
-                    <p data-i18n="step3_p">Начните принимать записи. Доходы отслеживаются автоматически. Проверьте прибыль в любой момент за секунды.</p>
-                </div>
-            </div>
+            <h2 data-i18n="hiw_title">Готово за несколько минут</h2>
+            <p class="sub" data-i18n="hiw_subtitle">Никакого обучения. Никакой сложной настройки. Скачайте и начните.</p>
+            <ol class="steps">
+                <li><span class="ico c-amber" aria-hidden="true">1</span><h3 data-i18n="step1_h3">Скачайте и войдите</h3><p data-i18n="step1_p">Получите приложение в Google Play или App Store. Войдите через Google или Apple одним нажатием — никаких паролей.</p></li>
+                <li><span class="ico c-sky" aria-hidden="true">2</span><h3 data-i18n="step2_h3">Добавьте услуги и клиентов</h3><p data-i18n="step2_p">Настройте предлагаемые услуги с ценами и продолжительностью. Импортируйте клиентов из контактов одним нажатием.</p></li>
+                <li><span class="ico c-mint" aria-hidden="true">3</span><h3 data-i18n="step3_h3">Записывайте, отслеживайте, развивайтесь</h3><p data-i18n="step3_p">Начните принимать записи. Доходы отслеживаются автоматически. Проверьте прибыль в любой момент за секунды.</p></li>
+            </ol>
         </div>
     </section>
 
-    <!-- App tour — real screenshots, one screen at a time -->
-    <section id="tour" class="section-padding bg-surface tour-section">
+    <!-- Financial reports -->
+    <section id="reports" class="band band-mint band-flush">
         <div class="container">
-            <div class="text-center">
-                <span class="section-eyebrow" data-i18n="tour_eyebrow">Внутри приложения</span>
-            </div>
-            <h2 class="section-title" data-i18n="tour_h2">Посмотрите приложение экран за экраном</h2>
-            <p class="section-subtitle" data-i18n="tour_p">Это настоящие скриншоты — именно то, что вы увидите на своём телефоне с первого дня.</p>
-
-            <div class="split-section tour-row">
-                <div class="split-content" data-animate>
-                    <span class="section-eyebrow" data-i18n="tour1_eyebrow">Календарь</span>
-                    <h3 data-i18n="tour1_h3">Весь ваш день на одном экране</h3>
-                    <p data-i18n="tour1_p">Месяц сверху, расписание на сегодня снизу. Цвета показывают, насколько загружен каждый день, ещё до того, как вы его откроете.</p>
-                    <ul class="calendar-legend">
-                        <li><span class="legend-dot green"></span><span data-i18n="tour1_leg_green">Есть свободное время</span></li>
-                        <li><span class="legend-dot red"></span><span data-i18n="tour1_leg_red">Почти всё занято</span></li>
-                        <li><span class="legend-dot purple"></span><span data-i18n="tour1_leg_purple">Отпуск</span>
-                        </li>
-                    </ul>
-                    <ul class="check-list">
-                        <li data-i18n="tour1_li1">Звоните, пишите SMS или в WhatsApp клиенту прямо из записи.</li>
-                        <li data-i18n="tour1_li2">Перерывы, личное время и напоминания — на той же ленте, что и ваши записи.</li>
-                        <li data-i18n="tour1_li3">Групповые занятия показывают, сколько мест уже занято.</li>
-                        <li data-i18n="tour1_li4">Вы сами решаете, когда день становится красным: задайте свой порог свободных минут.</li>
-                    </ul>
-                </div>
-                <div class="tour-visual" data-animate>
-                    <div class="phone-frame">
-                        <img src="/assets/app/phone-calendar.jpg"
-                            alt="Экран записей с цветным месяцем и расписанием на день"
-                            data-i18n-alt="Экран записей с цветным месяцем и расписанием на день" loading="lazy" width="660" height="1434">
-                    </div>
-                </div>
-            </div>
-
-            <div class="split-section tour-row reverse">
-                <div class="split-content" data-animate>
-                    <span class="section-eyebrow" data-i18n="tour2_eyebrow">Услуги</span>
-                    <h3 data-i18n="tour2_h3">Обычная услуга, абонемент или занятие — выбирать вам</h3>
-                    <p data-i18n="tour2_p">У каждой услуги своя цена и длительность, а услуги сгруппированы по типу, чтобы список оставался аккуратным.</p>
-                    <ul class="check-list">
-                        <li data-i18n="tour2_li1">Обычные услуги для разовых записей.</li>
-                        <li data-i18n="tour2_li2">Абонементы — пакеты посещений или месячные абонементы, которые списываются сами.</li>
-                        <li data-i18n="tour2_li3">Групповые занятия со своим расписанием и ограниченным числом мест (Pro).</li>
-                        <li data-i18n="tour2_li4">Отправьте одну услугу или весь прайс-лист одним касанием (Pro).</li>
-                    </ul>
-                </div>
-                <div class="tour-visual" data-animate>
-                    <div class="phone-frame">
-                        <img src="/assets/app/phone-services.jpg"
-                            alt="Экран услуг с обычными услугами, абонементами и занятиями"
-                            data-i18n-alt="Экран услуг с обычными услугами, абонементами и занятиями" loading="lazy" width="660" height="1434">
-                    </div>
-                </div>
-            </div>
-
-            <div class="split-section tour-row">
-                <div class="split-content" data-animate>
-                    <span class="section-eyebrow" data-i18n="tour3_eyebrow">Клиенты</span>
-                    <h3 data-i18n="tour3_h3">Знайте каждого клиента ещё до того, как он войдёт</h3>
-                    <p data-i18n="tour3_p">Откройте любого клиента — и вся история перед вами: как часто приходит, сколько потратил и сколько посещений осталось в абонементе.</p>
-                    <ul class="check-list">
-                        <li data-i18n="tour3_li1">Визиты, общая сумма, последний визит и отмены — в самом верху.</li>
-                        <li data-i18n="tour3_li2">«Приходит примерно раз в 21 день» — приложение само рассчитывает ритм каждого клиента.</li>
-                        <li data-i18n="tour3_li3">Активные абонементы с оставшимися посещениями и сроком действия, а также будущие и прошлые записи.</li>
-                    </ul>
-                </div>
-                <div class="tour-visual" data-animate>
-                    <div class="phone-frame">
-                        <img src="/assets/app/phone-client.jpg"
-                            alt="Профиль клиента с визитами, общей суммой и активными абонементами"
-                            data-i18n-alt="Профиль клиента с визитами, общей суммой и активными абонементами" loading="lazy" width="660" height="1434">
-                    </div>
-                </div>
-            </div>
-
-            <div class="split-section tour-row reverse">
-                <div class="split-content" data-animate>
-                    <div class="tour-eyebrow-row">
-                        <span class="section-eyebrow" data-i18n="tour4_eyebrow">Онлайн-запись</span>
-                        <span class="pro-pill">Pro</span>
-                    </div>
-                    <h3 data-i18n="tour4_h3">Заявки на запись приходят прямо в приложение</h3>
-                    <p data-i18n="tour4_p">Клиенты записываются по вашей ссылке, но решаете вы: одобряйте или отклоняйте каждую заявку одним касанием.</p>
-                    <ul class="check-list">
-                        <li data-i18n="tour4_li1">Создавайте несколько ссылок для записи и включайте или выключайте каждую, когда захотите.</li>
-                        <li data-i18n="tour4_li2">Клиенты видят только свободное время — по вашему рабочему графику.</li>
-                        <li data-i18n="tour4_li3">Сделайте личную ссылку для одного клиента и отключите её после записи.</li>
-                    </ul>
-                </div>
-                <div class="tour-visual" data-animate>
-                    <div class="phone-frame">
-                        <img src="/assets/app/phone-booking.jpg"
-                            alt="Экран онлайн-записи со ссылками и ожидающей заявкой"
-                            data-i18n-alt="Экран онлайн-записи со ссылками и ожидающей заявкой" loading="lazy" width="660" height="1434">
-                    </div>
-                </div>
-            </div>
-
-            <div class="split-section tour-row">
-                <div class="split-content" data-animate>
-                    <div class="tour-eyebrow-row">
-                        <span class="section-eyebrow" data-i18n="tour5_eyebrow">Напоминания</span>
-                        <span class="pro-pill">Pro</span>
-                    </div>
-                    <h3 data-i18n="tour5_h3">Счета и дела больше не забываются</h3>
-                    <p data-i18n="tour5_p">Добавьте напоминание с датой и временем и выберите повтор — ежедневно, еженедельно, ежемесячно или ежегодно.</p>
-                    <ul class="check-list">
-                        <li data-i18n="tour5_li1">Просроченные напоминания горят красным в начале дня, пока вы их не отметите.</li>
-                        <li data-i18n="tour5_li2">Идеально для аренды, электричества, заказа материалов и всего, что повторяется каждый месяц.</li>
-                    </ul>
-                </div>
-                <div class="tour-visual" data-animate>
-                    <div class="phone-frame">
-                        <img src="/assets/app/phone-reminders.jpg"
-                            alt="Редактирование ежемесячного напоминания о счёте за электричество"
-                            data-i18n-alt="Редактирование ежемесячного напоминания о счёте за электричество" loading="lazy" width="660" height="1434">
-                    </div>
-                </div>
-            </div>
-
-            <div class="split-section tour-row reverse">
-                <div class="split-content" data-animate>
-                    <span class="section-eyebrow" data-i18n="tour6_eyebrow">Настройки</span>
-                    <h3 data-i18n="tour6_h3">Настройте один раз — под свой ритм работы</h3>
-                    <p data-i18n="tour6_p">Расскажите приложению, как устроена ваша неделя, а остальное оно возьмёт на себя — от свободных окон до месячной цели.</p>
-                    <ul class="check-list">
-                        <li data-i18n="tour6_li1">Рабочие часы для каждого дня недели, а также ваши отпуска.</li>
-                        <li data-i18n="tour6_li2">Месячная цель по доходу — отчёты показывают, как идёт каждый месяц.</li>
-                        <li data-i18n="tour6_li3">Свои тексты SMS и подтверждений с автоматической подстановкой даты и времени.</li>
-                        <li data-i18n="tour6_li4">Светлая, тёмная или системная тема, 10 языков и 20 валют.</li>
-                    </ul>
-                </div>
-                <div class="tour-visual" data-animate>
-                    <div class="phone-frame">
-                        <img src="/assets/app/phone-settings.jpg"
-                            alt="Экран настроек: оформление, язык, валюта, отпуска и рабочий график"
-                            data-i18n-alt="Экран настроек: оформление, язык, валюта, отпуска и рабочий график" loading="lazy" width="660" height="1434">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section id="features" class="section-padding bg-surface">
-        <div class="container">
-            <h2 class="section-title" data-i18n="feat_title">Всё необходимое, созданное для реальной работы</h2>
-            <p class="section-subtitle" data-i18n-html="feat_subtitle">Все инструменты в одном месте — доступны даже когда вы с клиентом. Мгновенный вход через <strong>Google</strong> или <strong>Apple</strong>, никаких паролей.</p>
-
-            <div class="features-grid">
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat1_h3">Умный календарь записей</h3>
-                    <p data-i18n="feat1_p">Видите, кто, когда и на какую услугу приходит. Автоматически предлагает следующее свободное время, предотвращает двойные записи, управляет выходными и отпусками.</p>
-                </div>
-
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat2_h3">Вся история клиента с первого взгляда</h3>
-                    <p data-i18n="feat2_p">Все контакты и история посещений в одном месте. Добавляйте заметки, отмечайте ненадёжных клиентов, получайте автоматические напоминания о днях рождения.</p>
-                </div>
-
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="1" x2="12" y2="23"></line>
-                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat3_h3">Доходы отслеживаются автоматически</h3>
-                    <p data-i18n="feat3_p">Каждая запись создаёт запись дохода. Добавляйте расходы одним нажатием. Ежедневная прибыль рассчитывается мгновенно — никаких таблиц, никаких догадок.</p>
-                </div>
-
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat4_h3">4 режима просмотра календаря</h3>
-                    <p data-i18n="feat4_p">Переключайте один и тот же календарь между четырьмя режимами: доступность, доходы, расходы и прибыль. Смотрите на показатели бизнеса день за днём.</p>
-                </div>
-
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"></path>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat5_h3">Подтверждения через SMS и WhatsApp</h3>
-                    <p data-i18n="feat5_p">Отправляйте подтверждения записи одним нажатием. Готовые шаблоны — дата, время и ваши соцсети добавляются автоматически.</p>
-                </div>
-
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M23 4v6h-6"></path>
-                            <path d="M1 20v-6h6"></path>
-                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat6_h3">Абонементы и пакеты для клиентов</h3>
-                    <p data-i18n="feat6_p">Предлагайте сессионные или ежемесячные абонементы. Каждая запись автоматически списывает сессию — никаких ручных подсчётов.</p>
-                </div>
-
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            <path d="M19 8v6"></path>
-                            <path d="M22 11h-6"></path>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat10_h3">Групповые занятия</h3>
-                    <p data-i18n="feat10_p">Создайте занятие со своим расписанием и повторением — приложение создаст все сессии. Ограничьте количество мест, записывайте клиентов и позвольте им бронировать место по вашей ссылке записи; заполненное занятие отображается как полное.</p>
-                </div>
-
-
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                        </svg>
-                    </div>
-                    <h3><span data-i18n="feat8_h3">Виджет экрана блокировки</span> <span class="tag-inline">iOS</span></h3>
-                    <p data-i18n="feat8_p">Live Activities: следующая запись на экране блокировки iPhone — имя клиента, услуга и время без разблокировки телефона.</p>
-                </div>
-
-                <div class="feature-card" data-animate>
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat9_h3">Онлайн-запись</h3>
-                    <p data-i18n="feat9_p">Поделитесь ссылкой с клиентами — они сами выберут услугу, дату и время. Запросы приходят в приложение, вы подтверждаете одним нажатием. Никаких двойных записей и лишних переписок.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Reports & Security — split sections with screenshots -->
-    <section id="reports" class="section-padding bg-alt">
-        <div class="container">
-
-            <div class="reports-showcase">
-                <div class="reports-head" data-animate>
-                    <div class="tour-eyebrow-row">
-                        <span class="section-eyebrow" data-i18n="reports_eyebrow">Финансовые отчёты</span>
-                        <span class="pro-pill">Pro</span>
-                    </div>
+            <div class="split split-phone">
+                <div class="cut"><div class="phone "><img src="/assets/app/home-report-light.webp" class="theme-img-light" alt="Годовой отчёт с доходами, расходами, прибылью и графиком дохода" data-i18n-alt="alt_rep_year" width="660" height="1296" loading="lazy"><img src="/assets/app/home-report-dark.webp" class="theme-img-dark" alt="Годовой отчёт с доходами, расходами, прибылью и графиком дохода" data-i18n-alt="alt_rep_year" width="660" height="1296" loading="lazy"></div></div>
+                <div class="pad">
                     <h2 data-i18n="reports_h2">Знайте свои цифры. Принимайте лучшие решения.</h2>
-                    <p data-i18n-html="reports_p">Приложение работает как <strong>личный финансовый аналитик</strong> вашего бизнеса — без затрат и сложности.</p>
-                </div>
-
-                <div class="report-trio" data-animate tabindex="0" role="region" aria-label="Снимки экрана отчётов"
-                    data-i18n-aria-label="Снимки экрана отчётов">
-                    <figure class="report-shot side">
-                        <div class="phone-frame">
-                            <img src="/assets/app/phone-report-months.jpg"
-                                alt="Месячный отчёт, сравнивающий каждый месяц с предыдущим и с целью"
-                                data-i18n-alt="Месячный отчёт, сравнивающий каждый месяц с предыдущим и с целью" loading="lazy" width="660" height="1434">
-                        </div>
-                        <figcaption data-i18n="rep_cap_months">Месяц за месяцем</figcaption>
-                    </figure>
-                    <figure class="report-shot center">
-                        <div class="phone-frame">
-                            <img src="/assets/app/phone-report-year.jpg"
-                                alt="Годовой отчёт с доходами, расходами, прибылью и графиком дохода"
-                                data-i18n-alt="Годовой отчёт с доходами, расходами, прибылью и графиком дохода" loading="lazy" width="660" height="1434">
-                        </div>
-                        <figcaption data-i18n="rep_cap_year">Весь год одним взглядом</figcaption>
-                    </figure>
-                    <figure class="report-shot side">
-                        <div class="phone-frame">
-                            <img src="/assets/app/phone-report-services.jpg"
-                                alt="Отчёт по услугам, отсортированным по доходу"
-                                data-i18n-alt="Отчёт по услугам, отсортированным по доходу" loading="lazy" width="660" height="1434">
-                        </div>
-                        <figcaption data-i18n="rep_cap_services">Топ услуг</figcaption>
-                    </figure>
-                </div>
-
-                <ul class="check-list reports-list" data-animate>
+                    <p class="sub" data-i18n-html="reports_p">Приложение работает как <strong>личный финансовый аналитик</strong> вашего бизнеса — без затрат и сложности.</p>
+                    <ul class="checks">
                     <li data-i18n="reports_li1">Ежемесячная и ежегодная сводка: доход (расчётный и фактический), расходы и чистая прибыль — в сравнении с прошлым месяцем и прошлым годом.</li>
                     <li data-i18n="reports_li6">Задайте месячную цель и сразу увидите, превысил ли её каждый месяц.</li>
                     <li data-i18n="reports_li5">Сортируйте услуги по доходу или по доходу в час — и смотрите, какая самая выгодная.</li>
@@ -855,286 +321,181 @@
                     <li data-i18n="reports_li3">Определяйте самых ценных клиентов по частоте посещений.</li>
                     <li data-i18n="reports_li4">Смотрите точное количество пропущенных записей и потерянный доход.</li>
                 </ul>
-            </div>
-
-            <div class="split-section reverse" data-animate>
-                <div class="split-content">
-                    <span class="section-eyebrow" data-i18n="security_eyebrow">Безопасность и конфиденциальность</span>
-                    <h2 data-i18n="security_h2">Ваши данные остаются вашими. Всегда.</h2>
-                    <p data-i18n="security_p">Список клиентов и финансовые записи — это чувствительная информация. Всё спроектировано так, чтобы вы были спокойны.</p>
-                    <ul class="check-list">
-                        <li data-i18n-html="security_li1"><strong>Face ID и отпечаток пальца:</strong> Даже если телефон лежит на столе, никто не откроет ваши отчёты или список клиентов.</li>
-                        <li data-i18n-html="security_li2"><strong>Облачное резервное копирование и синхронизация:</strong> Данные резервируются автоматически. В любой момент экспортируйте или импортируйте всё в виде защищённого JSON-файла.</li>
-                        <li data-i18n-html="security_li3"><strong>Полная локализация:</strong> Английский, румынский, испанский, португальский (Бразилия), французский, итальянский, болгарский, польский, турецкий и русский — с поддержкой RON, EUR, GBP, USD, BRL, CHF, HUF, BGN, PLN, INR, TRY, SEK, NOK, DKK, CZK, AED, RUB, KZT, KGS и UZS.</li>
-                    </ul>
-                </div>
-                <div class="tour-visual">
-                    <div class="phone-frame">
-                        <img src="/assets/app/phone-settings-security.jpg" alt="Скриншот — Настройки и Face ID"
-                            data-i18n-alt="Скриншот — Настройки и Face ID" loading="lazy" width="660" height="1434">
-                    </div>
+                    <p class="note"><span class="pro">Pro</span> <span data-i18n="pro_f2">Финансовые отчёты — ежемесячные и ежегодные</span></p>
                 </div>
             </div>
+        </div>
+    </section>
 
+    <!-- Features -->
+    <section id="features" class="band ">
+        <div class="container">
+            <h2 data-i18n="feat_title">Всё необходимое, созданное для реальной работы</h2>
+            <p class="sub" data-i18n-html="feat_subtitle">Все инструменты в одном месте — доступны даже когда вы с клиентом. Мгновенный вход через <strong>Google</strong> или <strong>Apple</strong>, никаких паролей.</p>
+            <div class="features">
+                <div>
+                    <span class="ico c-sky"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+                    <h3><span data-i18n="feat1_h3">Умный календарь записей</span></h3>
+                    <p data-i18n="feat1_p">Видите, кто, когда и на какую услугу приходит. Автоматически предлагает следующее свободное время, предотвращает двойные записи, управляет выходными и отпусками.</p>
+                </div>
+                <div>
+                    <span class="ico c-lilac"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+                    <h3><span data-i18n="feat2_h3">Вся история клиента с первого взгляда</span></h3>
+                    <p data-i18n="feat2_p">Все контакты и история посещений в одном месте. Добавляйте заметки, отмечайте ненадёжных клиентов, получайте автоматические напоминания о днях рождения.</p>
+                </div>
+                <div>
+                    <span class="ico c-mint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                    <h3><span data-i18n="feat3_h3">Доходы отслеживаются автоматически</span> <span class="pro">Pro</span></h3>
+                    <p data-i18n="feat3_p">Каждая запись создаёт запись дохода. Добавляйте расходы одним нажатием. Ежедневная прибыль рассчитывается мгновенно — никаких таблиц, никаких догадок.</p>
+                </div>
+                <div>
+                    <span class="ico c-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+                    <h3><span data-i18n="feat4_h3">4 режима просмотра календаря</span></h3>
+                    <p data-i18n="feat4_p">Переключайте один и тот же календарь между четырьмя режимами: доступность, доходы, расходы и прибыль. Смотрите на показатели бизнеса день за днём.</p>
+                </div>
+                <div>
+                    <span class="ico c-mint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14a3 3 0 0 1-3 3H8l-5 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/></svg></span>
+                    <h3><span data-i18n="feat5_h3">Подтверждения через SMS и WhatsApp</span> <span class="pro">Pro</span></h3>
+                    <p data-i18n="feat5_p">Отправляйте подтверждения записи одним нажатием. Готовые шаблоны — дата, время и ваши соцсети добавляются автоматически.</p>
+                </div>
+                <div>
+                    <span class="ico c-sky"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l3 3M21 4v6h-6M20 12a8 8 0 0 1-14 5l-3-3M3 20v-6h6"/></svg></span>
+                    <h3><span data-i18n="feat6_h3">Абонементы и пакеты для клиентов</span></h3>
+                    <p data-i18n="feat6_p">Предлагайте сессионные или ежемесячные абонементы. Каждая запись автоматически списывает сессию — никаких ручных подсчётов.</p>
+                </div>
+                <div>
+                    <span class="ico c-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 5a3.5 3.5 0 0 1 0 6M18 14c2.5.7 4 2.7 4 6"/></svg></span>
+                    <h3><span data-i18n="feat10_h3">Групповые занятия</span> <span class="pro">Pro</span></h3>
+                    <p data-i18n="feat10_p">Создайте занятие со своим расписанием и повторением — приложение создаст все сессии. Ограничьте количество мест, записывайте клиентов и позвольте им бронировать место по вашей ссылке записи; заполненное занятие отображается как полное.</p>
+                </div>
+                <div>
+                    <span class="ico c-lilac"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+                    <h3><span data-i18n="feat8_h3">Виджет экрана блокировки</span> <span class="pro">iOS</span></h3>
+                    <p data-i18n="feat8_p">Live Activities: следующая запись на экране блокировки iPhone — имя клиента, услуга и время без разблокировки телефона.</p>
+                </div>
+                <div>
+                    <span class="ico c-sky"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span>
+                    <h3><span data-i18n="feat9_h3">Онлайн-запись</span> <span class="pro">Pro</span></h3>
+                    <p data-i18n="feat9_p">Поделитесь ссылкой с клиентами — они сами выберут услугу, дату и время. Запросы приходят в приложение, вы подтверждаете одним нажатием. Никаких двойных записей и лишних переписок.</p>
+                </div>
+                <div>
+                    <span class="ico c-lilac"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21a2 2 0 0 0 4 0"/></svg></span>
+                    <h3><span data-i18n="tour5_h3">Счета и дела больше не забываются</span> <span class="pro">Pro</span></h3>
+                    <p data-i18n="tour5_p">Добавьте напоминание с датой и временем и выберите повтор — ежедневно, еженедельно, ежемесячно или ежегодно.</p>
+                </div>
+                <div>
+                    <span class="ico c-mint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1"/></svg></span>
+                    <h3><span data-i18n="tour2_h3">Обычная услуга, абонемент или занятие — выбирать вам</span></h3>
+                    <p data-i18n="tour2_p">У каждой услуги своя цена и длительность, а услуги сгруппированы по типу, чтобы список оставался аккуратным.</p>
+                </div>
+                <div>
+                    <span class="ico c-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
+                    <h3><span data-i18n="tour6_h3">Настройте один раз — под свой ритм работы</span></h3>
+                    <p data-i18n="tour6_p">Расскажите приложению, как устроена ваша неделя, а остальное оно возьмёт на себя — от свободных окон до месячной цели.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who it is for -->
+    <section id="audience" class="band band-lilac">
+        <div class="container">
+            <h2 data-i18n="audience_h2">Если вы работаете по записи — это приложение для вас.</h2>
+            <p class="sub" data-i18n="audience_p">Неважно, в какой сфере. Если вы работаете по записи и хотите понимать свои финансы — это приложение создано для вас.</p>
+            <div class="gallery">
+                <figure><img src="/assets/professions/barber.jpg" alt="Барбер стрижёт клиента" data-i18n-alt="alt_aud_barber" loading="lazy" width="600" height="400"><figcaption data-i18n="tag_barbershop">Барбершоп</figcaption></figure>
+                <figure><img src="/assets/professions/beauty.jpg" alt="Интерьер салона красоты" data-i18n-alt="alt_aud_beauty" loading="lazy" width="600" height="400"><figcaption data-i18n="tag_beauty_salon">Салон красоты</figcaption></figure>
+                <figure><img src="/assets/professions/mechanic.jpg" alt="Механик работает с автомобилем" data-i18n-alt="alt_aud_mechanic" loading="lazy" width="600" height="400"><figcaption data-i18n="tag_auto_service">Автосервис</figcaption></figure>
+                <figure><img src="/assets/professions/doctor.jpg" alt="Врач пользуется телефоном между приёмами" data-i18n-alt="alt_aud_doctor" loading="lazy" width="600" height="400"><figcaption data-i18n="tag_doctors_office">Медицинский кабинет</figcaption></figure>
+                <figure><img src="/assets/professions/trainer.jpg" alt="Персональный тренер с клиентом" data-i18n-alt="alt_aud_trainer" loading="lazy" width="600" height="400"><figcaption data-i18n="tag_personal_trainer">Персональный тренер</figcaption></figure>
+                <figure><img src="/assets/professions/nails.jpg" alt="Маникюр" data-i18n-alt="alt_aud_nails" loading="lazy" width="600" height="400"><figcaption data-i18n="tag_nail_pedicure">Маникюр &amp; Педикюр</figcaption></figure>
+            </div>
+            <ul class="chips">
+                <li data-i18n="tag_car_detailing">Детейлинг авто</li>
+                <li data-i18n="tag_consultant">Консультант</li>
+                <li data-i18n="tag_dentist">Стоматолог</li>
+                <li data-i18n="tag_driving_school">Автошкола</li>
+                <li data-i18n="tag_makeup_artist">Визажист</li>
+                <li data-i18n="tag_massage_therapist">Массажист</li>
+                <li data-i18n="tag_medical_laboratory">Медицинская лаборатория</li>
+                <li data-i18n="tag_music_teacher">Учитель музыки</li>
+                <li data-i18n="tag_nutritionist">Диетолог</li>
+                <li data-i18n="tag_photographer">Фотограф</li>
+                <li data-i18n="tag_physiotherapist">Физиотерапевт</li>
+                <li data-i18n="tag_private_tutor">Репетитор</li>
+                <li data-i18n="tag_psychologist">Психолог</li>
+                <li data-i18n="tag_tattoo_artist">Тату-мастер</li>
+                <li data-i18n="tag_veterinarian">Ветеринар</li>
+                <li data-i18n="tag_yoga_pilates">Йога &amp; Пилатес</li>
+            </ul>
         </div>
     </section>
 
     <!-- Devices -->
-    <section class="section-padding bg-surface devices-section">
-        <div class="container devices-grid">
-            <div class="devices-text">
-                <h2 class="section-title" data-i18n="devices_h2">Android, iPhone, iPad и Mac.</h2>
-                <p class="section-subtitle" data-i18n="devices_p">Приложение есть и в Google Play, и в App Store. Работает на телефоне, планшете и Mac.</p>
-                <ul class="check-list">
-                    <li data-i18n="devices_li1">Android-телефоны и планшеты — скачайте в Google Play.</li>
-                    <li data-i18n="devices_li2">iPhone, iPad и Mac — скачайте в App Store.</li>
-                    <li data-i18n="devices_li3">Облачное резервное копирование и синхронизация хранят ваши данные в безопасности на всех устройствах.</li>
+    <section id="devices" class="band ">
+        <div class="container">
+            <h2 data-i18n="devices_h2">Android, iPhone, iPad и Mac.</h2>
+            <p class="sub" data-i18n="devices_p">Приложение есть и в Google Play, и в App Store. Работает на телефоне, планшете и Mac.</p>
+            <div class="wide-shot"><img src="/assets/app/home-wide-light.webp" class="theme-img-light" alt="iPad – календарь записей" data-i18n-alt="alt_ipad_calendar" width="1400" height="672" loading="lazy"><img src="/assets/app/home-wide-dark.webp" class="theme-img-dark" alt="iPad – календарь записей" data-i18n-alt="alt_ipad_calendar" width="1400" height="672" loading="lazy"></div>
+            <dl class="stats">
+                <div><dt data-i18n="stat_label_languages">поддерживаемых языков</dt><dd>10</dd></div>
+                <div><dt data-i18n="stat_label_currencies">валют</dt><dd>20</dd></div>
+                <div><dt data-i18n="stat_label_ads">рекламы, никогда</dt><dd>0</dd></div>
+                <div><dt data-i18n="stat_label_secured">защищено Google</dt><dd>100%</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- Security -->
+    <section id="security" class="band band-sky band-flush">
+        <div class="container">
+            <div class="split split-phone">
+                <div class="cut"><div class="phone "><img src="/assets/app/phone-settings-security.jpg" alt="Скриншот — Настройки и Face ID" data-i18n-alt="alt_settings" width="660" height="1434" loading="lazy"></div></div>
+                <div class="pad">
+                    <h2 data-i18n="security_h2">Ваши данные остаются вашими. Всегда.</h2>
+                    <p class="sub" data-i18n="security_p">Список клиентов и финансовые записи — это чувствительная информация. Всё спроектировано так, чтобы вы были спокойны.</p>
+                    <ul class="checks">
+                    <li data-i18n-html="security_li1"><strong>Face ID и отпечаток пальца:</strong> Даже если телефон лежит на столе, никто не откроет ваши отчёты или список клиентов.</li>
+                    <li data-i18n-html="security_li2"><strong>Облачное резервное копирование и синхронизация:</strong> Данные резервируются автоматически. В любой момент экспортируйте или импортируйте всё в виде защищённого JSON-файла.</li>
+                    <li data-i18n-html="security_li3"><strong>Полная локализация:</strong> Английский, румынский, испанский, португальский (Бразилия), французский, итальянский, болгарский, польский, турецкий и русский — с поддержкой RON, EUR, GBP, USD, BRL, CHF, HUF, BGN, PLN, INR, TRY, SEK, NOK, DKK, CZK, AED, RUB, KZT, KGS и UZS.</li>
                 </ul>
-                <div class="store-badges-row">
-                    <a href="https://play.google.com/store/apps/details?id=com.AmihaiCiobanu.appointmenstreports&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding"
-                        class="google-play-badge" target="_blank" rel="noopener noreferrer">
-                        <svg width="22" height="24" viewBox="0 0 512 512">
-                            <path
-                                d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l2.7 1.5 247.2-247v-5.8L47 0zm425 222.9l-58.1-33.6-65.2 65.2 65.2 65.2 58.5-33.6c16.7-9.3 16.7-24.5-.4-33.2zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" />
-                        </svg>
-                        <div class="google-play-badge-text">
-                            <span data-i18n="googleplay_line1">Доступно в</span>
-                            <span>Google Play</span>
-                        </div>
-                    </a>
-                    <a href="https://apps.apple.com/app/apple-store/id6763657782?pt=128826217&amp;ct=website&amp;mt=8" class="google-play-badge"
-                        target="_blank" rel="noopener noreferrer">
-                        <svg viewBox="0 0 814 1000" width="20" height="24">
-                            <path fill="white"
-                                d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 71 0 130.3 46.5 174.7 46.5 42.8 0 109.8-49.1 188.7-49.1 30.3 0 132.6 2.6 199.5 99.7zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z" />
-                        </svg>
-                        <div class="google-play-badge-text">
-                            <span data-i18n="appstore_line1">Загрузить в</span>
-                            <span>App Store</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <div class="devices-mockup ipad-showcase">
-                <div class="ipad-tabs" role="tablist" aria-label="iPad screens">
-                    <button type="button" class="ipad-tab active" role="tab" aria-selected="true"
-                        data-i18n="ipad_tab_calendar">Календарь</button>
-                    <button type="button" class="ipad-tab" role="tab" aria-selected="false"
-                        data-i18n="ipad_tab_services">Услуги</button>
-                    <button type="button" class="ipad-tab" role="tab" aria-selected="false"
-                        data-i18n="ipad_tab_reports">Отчёты</button>
-                    <button type="button" class="ipad-tab" role="tab" aria-selected="false"
-                        data-i18n="ipad_tab_booking">Онлайн-запись</button>
-                    <button type="button" class="ipad-tab" role="tab" aria-selected="false"
-                        data-i18n="ipad_tab_clients">Клиенты</button>
-                </div>
-                <div class="tablet-mockup">
-                    <div class="tablet-screen">
-                        <img src="/assets/app/ipad-calendar.jpg" alt="iPad – календарь записей"
-                            data-i18n-alt="iPad – календарь записей" class="ipad-shot active" loading="lazy" width="1600"
-                            height="1199">
-                        <img src="/assets/app/ipad-services.jpg" alt="iPad – список услуг"
-                            data-i18n-alt="iPad – список услуг" class="ipad-shot" loading="lazy" width="1600"
-                            height="1199">
-                        <img src="/assets/app/ipad-report.jpg" alt="iPad – отчёт по услугам"
-                            data-i18n-alt="iPad – отчёт по услугам" class="ipad-shot" loading="lazy" width="1600"
-                            height="1199">
-                        <img src="/assets/app/ipad-booking.jpg" alt="iPad – заявки онлайн-записи"
-                            data-i18n-alt="iPad – заявки онлайн-записи" class="ipad-shot" loading="lazy" width="1600"
-                            height="1199">
-                        <img src="/assets/app/ipad-client.jpg" alt="iPad – профиль клиента"
-                            data-i18n-alt="iPad – профиль клиента" class="ipad-shot" loading="lazy" width="1600"
-                            height="1199">
-                    </div>
-                </div>
-                <p class="ipad-caption" data-i18n="ipad_caption">На iPad у вас три колонки: меню, ваша работа и поиск или список клиентов всегда под рукой.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Who it's for -->
-    <section id="audience" class="section-padding bg-alt">
-        <div class="container">
-            <h2 class="section-title" data-i18n="audience_h2">Если вы работаете по записи — это приложение для вас.</h2>
-            <p class="section-subtitle" data-i18n="audience_p">Неважно, в какой сфере. Если вы работаете по записи и хотите понимать свои финансы — это приложение создано для вас.</p>
-
-            <div class="audience-gallery" data-animate>
-                <figure class="audience-card">
-                    <img src="/assets/professions/barber.jpg" alt="Барбер стрижёт клиента"
-                        data-i18n-alt="Барбер стрижёт клиента" loading="lazy" width="600" height="800">
-                    <figcaption data-i18n="tag_barbershop">Барбершоп</figcaption>
-                </figure>
-                <figure class="audience-card">
-                    <img src="/assets/professions/beauty.jpg" alt="Интерьер салона красоты"
-                        data-i18n-alt="Интерьер салона красоты" loading="lazy" width="600" height="800">
-                    <figcaption data-i18n="tag_beauty_salon">Салон красоты</figcaption>
-                </figure>
-                <figure class="audience-card">
-                    <img src="/assets/professions/mechanic.jpg" alt="Механик работает с автомобилем"
-                        data-i18n-alt="Механик работает с автомобилем" loading="lazy" width="600" height="800">
-                    <figcaption data-i18n="tag_auto_service">Автосервис</figcaption>
-                </figure>
-                <figure class="audience-card">
-                    <img src="/assets/professions/doctor.jpg" alt="Врач пользуется телефоном между приёмами"
-                        data-i18n-alt="Врач пользуется телефоном между приёмами" loading="lazy" width="600" height="800">
-                    <figcaption data-i18n="tag_doctors_office">Медицинский кабинет</figcaption>
-                </figure>
-                <figure class="audience-card">
-                    <img src="/assets/professions/trainer.jpg" alt="Персональный тренер с клиентом"
-                        data-i18n-alt="Персональный тренер с клиентом" loading="lazy" width="600" height="800">
-                    <figcaption data-i18n="tag_personal_trainer">Персональный тренер</figcaption>
-                </figure>
-                <figure class="audience-card">
-                    <img src="/assets/professions/nails.jpg" alt="Маникюр"
-                        data-i18n-alt="Маникюр" loading="lazy" width="600" height="800">
-                    <figcaption data-i18n="tag_nail_pedicure">Маникюр &amp; Педикюр</figcaption>
-                </figure>
-            </div>
-
-            <div class="tags-container" data-animate>
-                <span class="tag" data-i18n="tag_auto_service">Автосервис</span>
-                <span class="tag" data-i18n="tag_barbershop">Барбершоп</span>
-                <span class="tag" data-i18n="tag_beauty_salon">Салон красоты</span>
-                <span class="tag" data-i18n="tag_car_detailing">Детейлинг авто</span>
-                <span class="tag" data-i18n="tag_consultant">Консультант</span>
-                <span class="tag" data-i18n="tag_dentist">Стоматолог</span>
-                <span class="tag" data-i18n="tag_doctors_office">Медицинский кабинет</span>
-                <span class="tag" data-i18n="tag_driving_school">Автошкола</span>
-                <span class="tag" data-i18n="tag_makeup_artist">Визажист</span>
-                <span class="tag" data-i18n="tag_massage_therapist">Массажист</span>
-                <span class="tag" data-i18n="tag_medical_laboratory">Медицинская лаборатория</span>
-                <span class="tag" data-i18n="tag_music_teacher">Учитель музыки</span>
-                <span class="tag" data-i18n="tag_nail_pedicure">Маникюр &amp; Педикюр</span>
-                <span class="tag" data-i18n="tag_nutritionist">Диетолог</span>
-                <span class="tag" data-i18n="tag_personal_trainer">Персональный тренер</span>
-                <span class="tag" data-i18n="tag_photographer">Фотограф</span>
-                <span class="tag" data-i18n="tag_physiotherapist">Физиотерапевт</span>
-                <span class="tag" data-i18n="tag_private_tutor">Репетитор</span>
-                <span class="tag" data-i18n="tag_psychologist">Психолог</span>
-                <span class="tag" data-i18n="tag_tattoo_artist">Тату-мастер</span>
-                <span class="tag" data-i18n="tag_veterinarian">Ветеринар</span>
-                <span class="tag" data-i18n="tag_yoga_pilates">Йога &amp; Пилатес</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="section-padding bg-surface">
-        <div class="container">
-            <h2 class="section-title" data-animate data-i18n="test_h2">Что говорят специалисты</h2>
-            <p class="section-subtitle" data-animate data-i18n="test_p">Реальные отзывы от тех, кто использует Appointments &amp; Reports каждый день.</p>
-
-            <div class="testimonials-grid">
-                <div class="testimonial-card" data-animate>
-                    <div class="testimonial-quote-mark">"</div>
-                    <p class="testimonial-quote" data-i18n="test1_quote">Я никогда не знал, сколько клиентов не пришло за месяц. Через месяц увидел цифру и потерянные деньги. Это открыло глаза.</p>
-                    <div class="testimonial-footer">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <div class="testimonial-author">
-                            <strong data-i18n="test1_author">Алекс М.</strong>
-                            <span data-i18n="test1_role">Владелец парикмахерской</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card" data-animate>
-                    <div class="testimonial-quote-mark">"</div>
-                    <p class="testimonial-quote" data-i18n="test2_quote">Годами вёл записи в блокноте и WhatsApp. Перешёл на это приложение и за 3 дня увидел полную картину ежемесячного дохода. Жаль, что не начал раньше.</p>
-                    <div class="testimonial-footer">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <div class="testimonial-author">
-                            <strong data-i18n="test2_author">Диана К.</strong>
-                            <span data-i18n="test2_role">Физиотерапевт</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card" data-animate>
-                    <div class="testimonial-quote-mark">"</div>
-                    <p class="testimonial-quote" data-i18n="test3_quote">Одни только финансовые отчёты стоят того. Я наконец знаю, какие услуги реально приносят прибыль. Доход вырос, потому что я смотрю на данные.</p>
-                    <div class="testimonial-footer">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <div class="testimonial-author">
-                            <strong data-i18n="test3_author">Раду Т.</strong>
-                            <span data-i18n="test3_role">Персональный тренер</span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Pricing -->
-    <section id="pricing" class="section-padding bg-alt">
+    <section id="pricing" class="band ">
         <div class="container">
-            <h2 class="section-title" data-animate data-i18n="pricing_h2">Простые и прозрачные цены</h2>
-            <p class="section-subtitle" data-animate data-i18n="pricing_p">Бесплатный план навсегда — без карты, без срока действия. Подпишитесь на Pro — первые 7 дней бесплатно.</p>
-
-            <div class="pricing-grid">
-
-                <!-- Free plan -->
-                <div class="pricing-card" data-animate>
-                    <div class="pricing-forever-badge" data-i18n="free_forever_badge">Бесплатно навсегда</div>
-                    <div class="pricing-plan-name" data-i18n="free_plan">Бесплатно</div>
-                    <div class="pricing-price">
-                        <span class="free-label" data-i18n="free_price">€0</span>
-                    </div>
-                    <div class="pricing-trial" data-i18n="free_trial">Без карты · не истекает</div>
-                    <hr class="pricing-divider">
-                    <ul class="pricing-features">
+            <h2 data-i18n="pricing_h2">Простые и прозрачные цены</h2>
+            <p class="sub" data-i18n="pricing_p">Бесплатный план навсегда — без карты, без срока действия. Подпишитесь на Pro — первые 7 дней бесплатно.</p>
+            <div class="cards-2 pricing">
+                <div class="card">
+                    <h3 data-i18n="free_plan">Бесплатно</h3>
+                    <p class="price" data-i18n="free_price">€0</p>
+                    <p data-i18n="free_trial">Без карты · не истекает</p>
+                    <ul class="checks">
                         <li data-i18n="free_f1">Планирование записей и календарь — до 3 в день</li>
                         <li data-i18n="free_f2">Управление клиентами</li>
                         <li data-i18n="free_f3">Управление услугами и абонементами</li>
                         <li data-i18n="free_f4">Напоминания о днях рождения</li>
                         <li data-i18n="free_f6">Управление выходными и отпуском</li>
-                        <li class="unavailable" data-i18n="free_f7">Финансовые отчёты</li>
-                        <li class="unavailable" data-i18n="free_f8">Облачное резервное копирование и синхронизация</li>
-                        <li class="unavailable" data-i18n="free_f9">Персональные напоминания</li>
-                        <li class="unavailable" data-i18n="free_f10">Экспорт и импорт данных</li>
-                        <li class="unavailable" data-i18n="free_f11">Публикация прайс-листа</li>
-                        <li class="unavailable" data-i18n="feat9_h3">Онлайн-запись</li>
-                        <li class="unavailable" data-i18n="free_f5">Подтверждения по SMS и WhatsApp</li>
-                        <li class="unavailable" data-i18n="free_f12">Групповые занятия</li>
-                        <li class="unavailable" data-i18n="free_f13">Повторяющиеся записи</li>
+                        <li class="no" data-i18n="free_f7">Финансовые отчёты</li>
+                        <li class="no" data-i18n="free_f8">Облачное резервное копирование и синхронизация</li>
+                        <li class="no" data-i18n="free_f9">Персональные напоминания</li>
+                        <li class="no" data-i18n="free_f10">Экспорт и импорт данных</li>
+                        <li class="no" data-i18n="free_f11">Публикация прайс-листа</li>
+                        <li class="no" data-i18n="feat9_h3">Онлайн-запись</li>
+                        <li class="no" data-i18n="free_f5">Подтверждения по SMS и WhatsApp</li>
+                        <li class="no" data-i18n="free_f12">Групповые занятия</li>
+                        <li class="no" data-i18n="free_f13">Повторяющиеся записи</li>
                     </ul>
-                    <div class="store-badges-row">
-                        <a href="https://apps.apple.com/app/apple-store/id6763657782?pt=128826217&amp;ct=website&amp;mt=8" class="google-play-badge"
-                            target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 814 1000" width="20" height="24">
-                                <path fill="white"
-                                    d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 71 0 130.3 46.5 174.7 46.5 42.8 0 109.8-49.1 188.7-49.1 30.3 0 132.6 2.6 199.5 99.7zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z" />
-                            </svg>
-                            <div class="google-play-badge-text">
-                                <span data-i18n="appstore_line1">Загрузить в</span>
-                                <span>App Store</span>
-                            </div>
-                        </a>
-                        <a href="https://play.google.com/store/apps/details?id=com.AmihaiCiobanu.appointmenstreports&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding"
-                            class="google-play-badge" target="_blank" rel="noopener noreferrer">
-                            <svg width="22" height="24" viewBox="0 0 512 512">
-                                <path
-                                    d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l2.7 1.5 247.2-247v-5.8L47 0zm425 222.9l-58.1-33.6-65.2 65.2 65.2 65.2 58.5-33.6c16.7-9.3 16.7-24.5-.4-33.2zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" />
-                            </svg>
-                            <div class="google-play-badge-text">
-                                <span data-i18n="googleplay_line1">Доступно в</span>
-                                <span>Google Play</span>
-                            </div>
-                        </a>
-                    </div>
                 </div>
-
-                <!-- Pro plan -->
-                <div class="pricing-card featured" data-animate>
-                    <div class="pricing-badge" data-i18n="pro_badge">Самый популярный</div>
-                    <div class="pricing-plan-name" data-i18n="pro_plan">Pro</div>
-                    <div class="pricing-price">
-                        <span class="amount">€5.99</span><span class="period" data-i18n="pro_monthly">/мес</span>
-                    </div>
-                    <div class="pricing-trial"><span data-i18n="pro_yearly">или €60 / год</span> <span
-                            class="pricing-save-badge" data-i18n="pro_yearly_save">ЭКОНОМИЯ 17%</span>
-                        &nbsp;·&nbsp; <span data-i18n="pro_trial">7-дневная бесплатная пробная версия</span></div>
-                    <hr class="pricing-divider">
-                    <ul class="pricing-features">
+                <div class="card card-pro">
+                    <div class="card-top"><h3 data-i18n="pro_plan">Pro</h3><span class="flag" data-i18n="pro_badge">Самый популярный</span></div>
+                    <p class="price">€5.99 <small data-i18n="pro_monthly">/мес</small></p>
+                    <p><span data-i18n="pro_yearly">или €60 / год</span> (<span data-i18n="pro_yearly_save">ЭКОНОМИЯ 17%</span>) · <span data-i18n="pro_trial">7-дневная бесплатная пробная версия</span></p>
+                    <ul class="checks">
                         <li data-i18n="pro_f1">Всё из бесплатного плана, плюс:</li>
                         <li data-i18n="pro_f12">Неограниченные записи — без дневного лимита</li>
                         <li data-i18n="pro_f13">Повторяющиеся записи — от ежедневных до раз в 4 недели</li>
@@ -1150,46 +511,50 @@
                         <li data-i18n="pro_f10">Подтверждения по SMS и WhatsApp</li>
                         <li data-i18n="pro_f11">Групповые занятия с ограниченным числом мест</li>
                     </ul>
-                    <div class="store-badges-row">
-                        <a href="https://apps.apple.com/app/apple-store/id6763657782?pt=128826217&amp;ct=website&amp;mt=8" class="google-play-badge"
-                            target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 814 1000" width="20" height="24">
-                                <path fill="white"
-                                    d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 71 0 130.3 46.5 174.7 46.5 42.8 0 109.8-49.1 188.7-49.1 30.3 0 132.6 2.6 199.5 99.7zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z" />
-                            </svg>
-                            <div class="google-play-badge-text">
-                                <span data-i18n="appstore_line1">Загрузить в</span>
-                                <span>App Store</span>
-                            </div>
-                        </a>
-                        <a href="https://play.google.com/store/apps/details?id=com.AmihaiCiobanu.appointmenstreports&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding"
-                            class="google-play-badge" target="_blank" rel="noopener noreferrer">
-                            <svg width="22" height="24" viewBox="0 0 512 512">
-                                <path
-                                    d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l2.7 1.5 247.2-247v-5.8L47 0zm425 222.9l-58.1-33.6-65.2 65.2 65.2 65.2 58.5-33.6c16.7-9.3 16.7-24.5-.4-33.2zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" />
-                            </svg>
-                            <div class="google-play-badge-text">
-                                <span data-i18n="googleplay_line1">Доступно в</span>
-                                <span>Google Play</span>
-                            </div>
-                        </a>
-                    </div>
                 </div>
-
             </div>
+            <div class="after">
+                <div><p class="strong" data-i18n="pricing_forever_note">Бесплатный план никогда не истекает — ваши записи и клиенты всегда с вами.</p><p class="note" data-i18n="pricing_footer">Никаких скрытых платежей · 0% комиссии на записи · Отмена в любое время</p></div>
+                <div class="stores">
+                    <a href="https://play.google.com/store/apps/details?id=com.AmihaiCiobanu.appointmenstreports&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding" class="store-badge" target="_blank" rel="noopener noreferrer"><img src="/assets/badges/google-play-ru.png" alt="Скачать из Google Play" data-i18n-alt="badge_google_play" width="564" height="168"></a>
+                    <a href="https://apps.apple.com/app/apple-store/id6763657782?pt=128826217&amp;ct=website&amp;mt=8" class="store-badge" target="_blank" rel="noopener noreferrer"><img src="/assets/badges/app-store-ru.svg" alt="Загрузите в App Store" data-i18n-alt="badge_app_store" width="120" height="40"></a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-            <p class="pricing-forever-note" data-i18n="pricing_forever_note">Бесплатный план никогда не истекает — ваши записи и клиенты всегда с вами.</p>
-            <p class="pricing-footer-note" data-i18n="pricing_footer">Никаких скрытых платежей · 0% комиссии на записи · Отмена в любое время</p>
-
+    <!-- Testimonials -->
+    <section class="band band-mint">
+        <div class="container">
+            <h2 data-i18n="test_h2">Что говорят специалисты</h2>
+            <p class="sub" data-i18n="test_p">Реальные отзывы от тех, кто использует Appointments &amp; Reports каждый день.</p>
+            <div class="quotes">
+                <figure class="card">
+                    <p class="stars" role="img" aria-label="5/5">★★★★★</p>
+                    <blockquote><p data-i18n="test1_quote">Я никогда не знал, сколько клиентов не пришло за месяц. Через месяц увидел цифру и потерянные деньги. Это открыло глаза.</p></blockquote>
+                    <figcaption><strong data-i18n="test1_author">Алекс М.</strong><span data-i18n="test1_role">Владелец парикмахерской</span></figcaption>
+                </figure>
+                <figure class="card">
+                    <p class="stars" role="img" aria-label="5/5">★★★★★</p>
+                    <blockquote><p data-i18n="test2_quote">Годами вёл записи в блокноте и WhatsApp. Перешёл на это приложение и за 3 дня увидел полную картину ежемесячного дохода. Жаль, что не начал раньше.</p></blockquote>
+                    <figcaption><strong data-i18n="test2_author">Диана К.</strong><span data-i18n="test2_role">Физиотерапевт</span></figcaption>
+                </figure>
+                <figure class="card">
+                    <p class="stars" role="img" aria-label="5/5">★★★★★</p>
+                    <blockquote><p data-i18n="test3_quote">Одни только финансовые отчёты стоят того. Я наконец знаю, какие услуги реально приносят прибыль. Доход вырос, потому что я смотрю на данные.</p></blockquote>
+                    <figcaption><strong data-i18n="test3_author">Раду Т.</strong><span data-i18n="test3_role">Персональный тренер</span></figcaption>
+                </figure>
+            </div>
         </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="section-padding bg-alt">
+    <section id="faq" class="band band-faq">
         <div class="container">
-            <h2 class="section-title" data-i18n="faq_h2">Часто задаваемые вопросы</h2>
-            <p class="section-subtitle" data-i18n="faq_p">Подробнее о том, как работает Appointments &amp; Reports.</p>
-
+            <div class="faq-head">
+                <h2 data-i18n="faq_h2">Часто задаваемые вопросы</h2>
+                <p class="sub" data-i18n="faq_p">Подробнее о том, как работает Appointments &amp; Reports.</p>
+            </div>
             <div class="faq-container">
 
                 <div class="faq-item">
@@ -1258,133 +623,57 @@
         </div>
     </section>
 
-    <!-- Demo Session -->
-    <section id="demo" class="section-padding bg-surface">
+    <!-- Demo, website offer, Instagram -->
+    <section class="band band-more">
         <div class="container">
-            <div class="demo-offer" data-animate>
-                <div class="demo-offer-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" width="32" height="32">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                        <line x1="8" y1="21" x2="16" y2="21"></line>
-                        <line x1="12" y1="17" x2="12" y2="21"></line>
-                    </svg>
+            <div class="cards-2">
+                <div class="card" id="demo">
+                    <h2 data-i18n="demo_h2">Хотите увидеть приложение в действии?</h2>
+                    <p data-i18n="demo_p">Мы предлагаем бесплатные онлайн-демо, на которых показываем всё — настройку услуг, управление записями и чтение отчётов. Напишите нам; мы ответим в течение 24 часов, чтобы назначить удобное время.</p>
+                    <ul class="checks">
+                    <li data-i18n="demo_badge1">100% бесплатно</li>
+                    <li data-i18n="demo_badge2">Ответ в течение 24 часов</li>
+                    <li data-i18n="demo_badge3">Персонализированный сеанс</li>
+                </ul>
+                    <a class="btn btn-primary" href="#" data-contact="demo" data-i18n="demo_cta">Запросить бесплатное демо</a>
                 </div>
-                <h2 data-i18n="demo_h2">Хотите увидеть приложение в действии?</h2>
-                <p data-i18n="demo_p">Мы предлагаем бесплатные онлайн-демо, на которых показываем всё — настройку услуг, управление записями и чтение отчётов. Напишите нам; мы ответим в течение 24 часов, чтобы назначить удобное время.</p>
-                <div class="demo-offer-badges">
-                    <span class="demo-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        <span data-i18n="demo_badge1">100% бесплатно</span>
-                    </span>
-                    <span class="demo-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                        <span data-i18n="demo_badge2">Ответ в течение 24 часов</span>
-                    </span>
-                    <span class="demo-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                        </svg>
-                        <span data-i18n="demo_badge3">Персонализированный сеанс</span>
-                    </span>
-                </div>
-                <a href="#" data-contact="demo" class="btn btn-primary demo-cta">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" width="16" height="16">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                        <polyline points="22,6 12,13 2,6"></polyline>
-                    </svg>
-                    <span data-i18n="demo_cta">Запросить бесплатное демо</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Website Offer -->
-    <section class="section-padding bg-alt">
-        <div class="container">
-            <div class="website-offer" data-animate>
-                <h2 data-i18n="website_h2">У вашего бизнеса ещё нет сайта? SoftApps поможет его создать.</h2>
-                <p data-i18n-html="website_p1">Мы <strong>SoftApps</strong> — команда, создавшая это приложение. Помимо внутренней организации, мы также создаём аккуратные презентационные страницы для вашего бизнеса: расписание, услуги, фото, ссылки на Instagram/Facebook и кнопки быстрой связи — всё в одном месте.</p>
-                <p class="website-offer-tagline" data-i18n="website_p2">Современное и лаконичное онлайн-присутствие, которое убеждает клиентов ещё до визита.</p>
-
-                <p class="website-examples-intro" data-i18n="website_examples">Примеры сайтов, которые мы создали:</p>
-                <ul class="website-examples-list">
+                <div class="card">
+                    <h2 data-i18n="website_h2">У вашего бизнеса ещё нет сайта? SoftApps поможет его создать.</h2>
+                    <p data-i18n-html="website_p1">Мы <strong>SoftApps</strong> — команда, создавшая это приложение. Помимо внутренней организации, мы также создаём аккуратные презентационные страницы для вашего бизнеса: расписание, услуги, фото, ссылки на Instagram/Facebook и кнопки быстрой связи — всё в одном месте.</p>
+                    <p data-i18n="website_p2">Современное и лаконичное онлайн-присутствие, которое убеждает клиентов ещё до визита.</p>
+                    <p class="strong" data-i18n="website_examples">Примеры сайтов, которые мы создали:</p>
+                    <ul class="examples">
                     <li><a href="https://www.silviaskinstudio.co.uk" target="_blank" rel="noopener noreferrer">Silvia
                             Skin Studio</a> – <span data-i18n="example_silvia_desc">уход за кожей &amp; массаж, Великобритания</span>
                     </li>
                     <li><a href="https://popasuldrumetuluibucovina.ro" target="_blank" rel="noopener noreferrer">Popasul
                             Drumețului</a> – <span data-i18n="example_popasul_desc">традиционный ресторан, Буковина</span></li>
                 </ul>
-
-                <a href="https://softsapps.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"
-                    data-i18n="website_cta">Посетить SoftApps</a>
+                    <a class="btn btn-secondary" href="https://softsapps.com" target="_blank" rel="noopener noreferrer" data-i18n="website_cta">Посетить SoftApps</a>
+                </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Instagram -->
-    <section id="instagram" class="instagram-section">
-        <div class="container">
-            <a href="https://www.instagram.com/appointmentsapp?igsh=MXB1bHJ5cW4wenQzNw%3D%3D" target="_blank"
-                rel="noopener noreferrer" class="instagram-band" data-animate>
-                <span class="instagram-band-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"></circle>
-                    </svg>
-                </span>
-                <span class="instagram-band-text">
-                    <strong data-i18n="instagram_h2">Подписывайтесь на нас в Instagram</strong>
-                    <span data-i18n="instagram_p">Новые функции, короткие советы и то, что мы готовим дальше — публикуем всё в Instagram.</span>
-                </span>
-                <span class="instagram-band-handle">@appointmentsapp</span>
+            <a href="https://www.instagram.com/appointmentsapp?igsh=MXB1bHJ5cW4wenQzNw%3D%3D" target="_blank" rel="noopener noreferrer" class="insta" id="instagram">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></svg>
+                <span><strong data-i18n="instagram_h2">Подписывайтесь на нас в Instagram</strong> <span data-i18n="instagram_p">Новые функции, короткие советы и то, что мы готовим дальше — публикуем всё в Instagram.</span></span>
+                <b>@appointmentsapp</b>
             </a>
         </div>
     </section>
 
-    <!-- Final CTA -->
-    <section id="download" class="final-cta">
+    <!-- Final call to action -->
+    <section id="download" class="band band-cta">
         <div class="container">
-            <h2 data-i18n-html="cta_h2">Меньше хаоса. Больше ясности.<br>Начните бесплатно сегодня.</h2>
-            <p data-i18n="cta_p">Присоединяйтесь к специалистам по всему миру, которые используют Appointments &amp; Reports каждый день. Скачать бесплатно, карта не нужна.</p>
-
-            <div class="cta-download-group">
-                <a href="https://play.google.com/store/apps/details?id=com.AmihaiCiobanu.appointmenstreports&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding"
-                    class="google-play-badge btn-pulse cta-badge-main" target="_blank" rel="noopener noreferrer">
-                    <svg width="22" height="24" viewBox="0 0 512 512">
-                        <path
-                            d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l2.7 1.5 247.2-247v-5.8L47 0zm425 222.9l-58.1-33.6-65.2 65.2 65.2 65.2 58.5-33.6c16.7-9.3 16.7-24.5-.4-33.2zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" />
-                    </svg>
-                    <div class="google-play-badge-text">
-                        <span data-i18n="googleplay_line1">Доступно в</span>
-                        <span>Google Play</span>
-                    </div>
-                </a>
-                <a href="https://apps.apple.com/app/apple-store/id6763657782?pt=128826217&amp;ct=website&amp;mt=8"
-                    class="google-play-badge btn-pulse cta-badge-main" target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 814 1000" width="20" height="24">
-                        <path fill="white"
-                            d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 71 0 130.3 46.5 174.7 46.5 42.8 0 109.8-49.1 188.7-49.1 30.3 0 132.6 2.6 199.5 99.7zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z" />
-                    </svg>
-                    <div class="google-play-badge-text">
-                        <span data-i18n="appstore_line1">Загрузить в</span>
-                        <span>App Store</span>
-                    </div>
-                </a>
+            <div>
+                <h2 data-i18n-html="cta_h2">Меньше хаоса. Больше ясности.<br>Начните бесплатно сегодня.</h2>
+                <p data-i18n="cta_p">Присоединяйтесь к специалистам по всему миру, которые используют Appointments &amp; Reports каждый день. Скачать бесплатно, карта не нужна.</p>
             </div>
+            <div class="stores">
+                    <a href="https://play.google.com/store/apps/details?id=com.AmihaiCiobanu.appointmenstreports&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding" class="store-badge" target="_blank" rel="noopener noreferrer"><img src="/assets/badges/google-play-ru.png" alt="Скачать из Google Play" data-i18n-alt="badge_google_play" width="564" height="168"></a>
+                    <a href="https://apps.apple.com/app/apple-store/id6763657782?pt=128826217&amp;ct=website&amp;mt=8" class="store-badge" target="_blank" rel="noopener noreferrer"><img src="/assets/badges/app-store-ru.svg" alt="Загрузите в App Store" data-i18n-alt="badge_app_store" width="120" height="40"></a>
+                </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer>
@@ -1452,7 +741,7 @@
         </svg>
     </button>
 
-    <script src="/script.js"></script>
+    <script src="/script.js?v=2"></script>
     <!-- Translations (500 KB) are needed at once only when the visitor's language differs from
          the page's; otherwise they load after the page, just for the language switcher. -->
     <script>
@@ -1467,7 +756,7 @@
             if (langs.indexOf(want) < 0) want = 'en';
             function load() {
                 var s = document.createElement('script');
-                s.src = '/i18n.js';
+                s.src = '/i18n.js?v=2';
                 document.body.appendChild(s);
             }
             if (want !== document.documentElement.lang.slice(0, 2)) load();

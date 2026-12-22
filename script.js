@@ -38,50 +38,6 @@ menuThemeToggle?.addEventListener('click', () => {
     navMenuToggle?.classList.remove('open');
 });
 
-// Scroll Animations
-const animateObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            animateObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('[data-animate]').forEach(el => {
-    // stagger siblings in the same grid
-    const siblings = Array.from(el.parentElement.querySelectorAll('[data-animate]'));
-    const index = siblings.indexOf(el);
-    if (index > 0) el.style.transitionDelay = `${index * 0.1}s`;
-    animateObserver.observe(el);
-});
-
-// Count-up animation for stats
-function countUp(el, target, suffix) {
-    if (target === 0) { el.textContent = '0' + suffix; return; }
-    const duration = 1400;
-    const start = performance.now();
-    const update = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target) + suffix;
-        if (progress < 1) requestAnimationFrame(update);
-    };
-    requestAnimationFrame(update);
-}
-
-const countObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const el = entry.target;
-            countUp(el, parseInt(el.dataset.count), el.dataset.suffix || '');
-            countObserver.unobserve(el);
-        }
-    });
-}, { threshold: 0.5 });
-
-document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
-
 // Nav menu dropdown
 const navMenuToggle = document.getElementById('nav-menu-toggle');
 const navMenuDropdown = document.getElementById('nav-menu-dropdown');
@@ -177,32 +133,6 @@ scrollTopBtn?.addEventListener('click', () => {
     update();
 })();
 
-// Subtle 3D tilt on the hero phone — desktop pointers only
-(function () {
-    const hero = document.querySelector('.hero');
-    const screen = document.querySelector('.hero .iphone-mockup .screen');
-    if (!hero || !screen) return;
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const MAX_TILT = 7; // degrees
-
-    hero.addEventListener('mousemove', e => {
-        const rect = screen.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = (e.clientX - cx) / (rect.width / 2);
-        const dy = (e.clientY - cy) / (rect.height / 2);
-        const clamp = v => Math.max(-1.5, Math.min(1.5, v));
-        screen.style.transform =
-            `rotateY(${clamp(dx) * MAX_TILT}deg) rotateX(${-clamp(dy) * MAX_TILT}deg)`;
-    });
-
-    hero.addEventListener('mouseleave', () => {
-        screen.style.transform = '';
-    });
-})();
-
 // Contact links — assemble mailto at runtime so the address isn't in plain HTML
 (function () {
     const u = atob('Y29udGFjdA==');   // contact
@@ -250,84 +180,3 @@ document.querySelectorAll('.faq-question').forEach(button => {
         }
     });
 });
-
-// Booking Slider
-(function () {
-    const track = document.querySelector('.booking-slider-track');
-    if (!track) return;
-    const dots = document.querySelectorAll('.slider-dot');
-    const total = dots.length;
-    let current = 0;
-    let intervalId;
-
-    function goTo(index) {
-        current = (index + total) % total;
-        track.style.transform = `translateX(-${current * 100}%)`;
-        dots.forEach((d, i) => {
-            d.classList.toggle('active', i === current);
-            d.setAttribute('aria-selected', i === current ? 'true' : 'false');
-        });
-    }
-
-    function startAuto() {
-        intervalId = setInterval(() => goTo(current + 1), 4000);
-    }
-
-    function stopAuto() {
-        clearInterval(intervalId);
-    }
-
-    dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => {
-            stopAuto();
-            goTo(i);
-            startAuto();
-        });
-    });
-
-    const slider = document.querySelector('.booking-slider');
-    let touchStartX = 0;
-    slider.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-    slider.addEventListener('touchend', e => {
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(dx) > 40) {
-            stopAuto();
-            goTo(dx < 0 ? current + 1 : current - 1);
-            startAuto();
-        }
-    }, { passive: true });
-
-    slider.addEventListener('mouseenter', stopAuto);
-    slider.addEventListener('mouseleave', startAuto);
-
-    startAuto();
-})();
-
-// iPad screen tabs — cycles until the visitor picks a tab
-(function () {
-    const tabs = document.querySelectorAll('.ipad-tab');
-    const shots = document.querySelectorAll('.ipad-shot');
-    if (!tabs.length || tabs.length !== shots.length) return;
-    let current = 0;
-    let timer;
-
-    function show(index) {
-        current = index;
-        tabs.forEach((tab, i) => {
-            tab.classList.toggle('active', i === index);
-            tab.setAttribute('aria-selected', i === index ? 'true' : 'false');
-        });
-        shots.forEach((shot, i) => shot.classList.toggle('active', i === index));
-    }
-
-    tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => {
-            clearInterval(timer);
-            show(i);
-        });
-    });
-
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        timer = setInterval(() => show((current + 1) % tabs.length), 5000);
-    }
-})();
