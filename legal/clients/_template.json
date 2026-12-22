@@ -15,6 +15,7 @@
     "phone": ""
   },
   "features": {
+    "analytics": true,
     "map": true,
     "recaptcha": true,
     "social": true,

@@ -43,14 +43,18 @@
         lucruri de funcționare: tema aleasă (deschisă sau închisă), setarea sunetului și, pentru câteva minute, lista
         de servicii și programul, ca pagina să se încarce mai repede. Ele rămân pe dispozitivul tău.</p>
       <p>Fonturile paginii sunt încărcate de la Google Fonts, deci browserul tău trimite adresa IP către Google.</p>
+      <p data-if="features.analytics">Numărăm vizitele cu Cloudflare Web Analytics, fără cookies: adresa paginii, pagina de
+        proveniență, tipul de browser și de dispozitiv, țara și timpii de încărcare. Vedem doar totaluri. Temeiul este
+        interesul legitim de a ști cât este folosită pagina (art. 6 alin. (1) lit. f) GDPR).</p>
 
       <h3>Când faci o programare online</h3>
       <p>Îți cerem numele, numărul de telefon, serviciul, ziua și ora alese și, dacă vrei, o notă. Le folosim ca să
         îți înregistrăm programarea, să te contactăm despre ea și să ținem evidența programărilor. Temeiul este
         încheierea și executarea contractului pentru serviciul cerut (art. 6 alin. (1) lit. b) GDPR).</p>
       <p>Datele sunt trimise direct în contul operatorului din Appointments &amp; Reports, stocat în Google Cloud
-        (Firebase). Le vede doar operatorul. Sunt păstrate cât timp ești client(ă) și sunt necesare evidenței
-        programărilor; poți cere oricând ștergerea lor.</p>
+        (Firebase). Le vede operatorul; SOFTAPPS S.R.L. nu le consultă. Operatorul primește și o
+        notificare pe telefon cu numele tău, serviciul, ziua și ora. Datele sunt păstrate cât timp ești
+        client(ă) și sunt necesare evidenței programărilor; poți cere oricând ștergerea lor.</p>
       <p data-if="features.healthData">Dacă ne spui în notă ceva despre sănătatea ta (de exemplu o alergie sau o
         afecțiune), folosim informația doar ca serviciul să fie sigur pentru tine, pe baza consimțământului tău
         explicit (art. 9 alin. (2) lit. a) GDPR). Nu scrie astfel de informații dacă nu sunt necesare.</p>
@@ -58,7 +62,8 @@
       <h3 data-if="features.recaptcha">Protecție împotriva abuzurilor</h3>
       <p data-if="features.recaptcha">Ca să oprim programările automate și spamul, pagina folosește Google reCAPTCHA
         (prin Firebase App Check). Google primește adresa IP, informații despre browser și despre felul în care folosești
-        pagina. Temeiul este interesul legitim de a proteja serviciul (art. 6 alin. (1) lit. f) GDPR). Se aplică
+        pagina. reCAPTCHA păstrează date tehnice în browserul tău și poate seta un cookie Google.
+        Temeiul este interesul legitim de a proteja serviciul (art. 6 alin. (1) lit. f) GDPR). Se aplică
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politica de confidențialitate</a>
         și <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termenii</a> Google.</p>
 
@@ -71,8 +76,11 @@
         Platformele respective prelucrează datele după propriile politici.</p>
 
       <h2>3. Cui ajung datele</h2>
-      <p>Doar la SOFTAPPS S.R.L. (aplicația de programări) și la Google (găzduirea datelor, fonturi<span
-          data-if="features.recaptcha">, reCAPTCHA</span><span data-if="features.map">, hartă</span>), ca furnizori.
+      <p>Datele ajung doar la furnizorii care fac pagina și programarea să funcționeze: SOFTAPPS S.R.L. (aplicația de
+        programări), Google (găzduirea datelor, notificări, fonturi<span
+          data-if="features.recaptcha">, reCAPTCHA</span><span data-if="features.map">, hartă</span>), Apple
+        (livrarea notificării de programare pe iPhone și iPad), Cloudflare (livrarea paginii și statistici de vizitare)
+        și GitHub (găzduirea paginii).
         Nu vindem datele și nu le folosim pentru reclame.</p>
       <p>Google poate prelucra date în afara Spațiului Economic European, inclusiv în SUA. Transferul se face pe baza
         cadrului UE-SUA privind protecția datelor (Data Privacy Framework) și a clauzelor contractuale standard.</p>
@@ -115,21 +123,26 @@
         your browser: the theme you chose (light or dark), the sound setting and, for a few minutes, the list of
         services and opening hours, so the page loads faster. They stay on your device.</p>
       <p>The page fonts are loaded from Google Fonts, so your browser sends your IP address to Google.</p>
+      <p data-if="features.analytics">We count visits with Cloudflare Web Analytics, without cookies: page address, referring
+        page, browser and device type, country and loading times. We see only totals. The legal basis is the legitimate
+        interest in knowing how much the page is used (Art. 6(1)(f) GDPR).</p>
 
       <h3>When you book online</h3>
       <p>We ask for your name, phone number, the service, day and time you choose and, if you want, a note. We use them
         to record your booking, contact you about it and keep a record of appointments. The legal basis is entering
         into and performing the contract for the service you asked for (Art. 6(1)(b) GDPR).</p>
       <p>The data goes straight to the controller's Appointments &amp; Reports account, stored in Google Cloud
-        (Firebase). Only the controller sees it. It is kept while you are a client and it is needed for the appointment
-        records; you can ask for it to be deleted at any time.</p>
+        (Firebase). The controller sees it; SOFTAPPS S.R.L. does not look at it. The controller also
+        gets a phone notification with your name, the service, the day and the time. The data is kept while
+        you are a client and it is needed for the appointment records; you can ask for it to be deleted at any time.</p>
       <p data-if="features.healthData">If you tell us something about your health in the note (for example an allergy
         or a condition), we use it only to keep the service safe for you, based on your explicit consent (Art. 9(2)(a)
         GDPR). Do not write such information unless it is needed.</p>
 
       <h3 data-if="features.recaptcha">Protection against abuse</h3>
       <p data-if="features.recaptcha">To stop automated bookings and spam, the page uses Google reCAPTCHA (through
-        Firebase App Check). Google receives your IP address, browser details and how you use the page. The legal basis
+        Firebase App Check). Google receives your IP address, browser details and how you use the page. reCAPTCHA keeps
+        technical data in your browser and may set a Google cookie. The legal basis
         is the legitimate interest in protecting the service (Art. 6(1)(f) GDPR). Google's
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and
         <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p>
@@ -143,8 +156,10 @@
         platforms process data under their own policies.</p>
 
       <h2>3. Who receives the data</h2>
-      <p>Only SOFTAPPS S.R.L. (the booking app) and Google (data hosting, fonts<span
-          data-if="features.recaptcha">, reCAPTCHA</span><span data-if="features.map">, map</span>), as providers. We
+      <p>The data reaches only the providers that make the page and booking work: SOFTAPPS S.R.L. (the booking app),
+        Google (data hosting, notifications, fonts<span
+          data-if="features.recaptcha">, reCAPTCHA</span><span data-if="features.map">, map</span>), Apple (delivery of the
+        booking alert on iPhone and iPad), Cloudflare (page delivery and visit statistics) and GitHub (page hosting). We
         do not sell the data or use it for advertising.</p>
       <p>Google may process data outside the European Economic Area, including in the United States. Transfers rely on
         the EU-US Data Privacy Framework and standard contractual clauses.</p>

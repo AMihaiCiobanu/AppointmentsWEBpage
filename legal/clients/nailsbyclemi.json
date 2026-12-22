@@ -15,10 +15,11 @@
     "phone": "+40 746 782 405"
   },
   "features": {
+    "analytics": true,
     "map": true,
     "recaptcha": true,
     "social": true,
     "healthData": false
   },
-  "updated": "2026-11-12"
+  "updated": "2026-12-22"
 }
