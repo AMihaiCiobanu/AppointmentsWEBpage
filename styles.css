@@ -497,6 +497,20 @@ footer {
   color: var(--primary);
 }
 
+/* ANPC pictogram: 250 x 50 px, linking to reclamatiisal.anpc.ro (Ordinul ANPC 449/2022, amended by 270/2026) */
+.footer-sal {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.footer-sal img {
+    display: block;
+    width: 250px;
+    height: 50px;
+    object-fit: contain;
+    background: #fff;
+}
+
 .footer-madeby {
   margin-top: 1.25rem;
 }

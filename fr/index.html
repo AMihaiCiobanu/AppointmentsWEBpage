@@ -7,7 +7,7 @@
     <meta name="apple-itunes-app" content="app-id=6763657782">
     <title>Appointments &amp; Reports | Rendez-vous et finances pour tout professionnel</title>
     <link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles.css?v=2">
+    <link rel="stylesheet" href="/styles.css?v=3">
     <link rel="stylesheet" href="/home.css?v=2">
     <link rel="icon" type="image/png" href="/assets/appIcon.png">
 
@@ -560,7 +560,7 @@
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false" data-i18n="faq_trial_q">Que se passe-t-il après les 7 jours d&#x27;essai ?</button>
                     <div class="faq-answer">
-                        <p data-i18n-html="faq_trial_a">Sur <strong>Android</strong> comme sur <strong>iOS</strong>, vous commencez sur le plan Gratuit — sans moyen de paiement, sans expiration. Lorsque vous vous abonnez à Pro, vos 7 premiers jours sont gratuits ; vous pouvez annuler à tout moment durant ces 7 jours selon les règles de Google Play / App Store, sans être facturé. Si vous annulez ou que votre abonnement prend fin, l'app reste simplement sur le plan Gratuit — rien ne disparaît. Vous gardez vos rendez-vous, clients et services pour toujours, sans frais.</p>
+                        <p data-i18n-html="faq_trial_a">Sur <strong>Android</strong> comme sur <strong>iOS</strong>, vous commencez sur le plan Gratuit — sans moyen de paiement, sans expiration. Lorsque vous vous abonnez à Pro, vos 7 premiers jours sont gratuits ; si vous annulez avant la fin de cette période, vous ne serez pas facturé. Sur l'App Store, annulez au moins 24 heures avant la fin de l'essai. Si vous annulez ou que votre abonnement prend fin, l'app reste simplement sur le plan Gratuit — rien ne disparaît. Vous gardez vos rendez-vous, clients et services pour toujours, sans frais.</p>
                     </div>
                 </div>
 
@@ -588,7 +588,7 @@
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false" data-i18n="faq4_q">Mes données sont-elles en sécurité ? Qui peut les voir ?</button>
                     <div class="faq-answer">
-                        <p data-i18n="faq4_a">Vos données sont stockées de manière sécurisée dans le cloud et synchronisées sur vos appareils. Personne d&#x27;autre n&#x27;a accès à votre liste de clients ou à vos dossiers financiers dans l&#x27;application. Face ID et l&#x27;empreinte digitale empêchent quiconque d&#x27;ouvrir l&#x27;application sur votre téléphone. Vous pouvez exporter une sauvegarde complète à tout moment et tout supprimer quand vous le souhaitez.</p>
+                        <p data-i18n="faq4_a">Vos données sont stockées de manière sécurisée dans le cloud et synchronisées sur vos appareils. Les autres utilisateurs n&#x27;ont pas accès à votre liste de clients ni à vos données financières, et nous ne les consultons pas. Face ID et l&#x27;empreinte digitale empêchent quiconque d&#x27;ouvrir l&#x27;application sur votre téléphone. Vous pouvez exporter une sauvegarde complète à tout moment et tout supprimer quand vous le souhaitez.</p>
                     </div>
                 </div>
 
@@ -708,6 +708,10 @@
                     <span data-i18n="footer_company_duns">D-U-N-S: 303152744</span>
                 </p>
             </div>
+            <a class="footer-sal" href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener">
+                <img src="/legal/assets/anpc-sal.png" width="250" height="50" loading="lazy"
+                    alt="ANPC – Soluționarea alternativă a litigiilor">
+            </a>
             <p class="footer-madeby">
                 <a href="https://softsapps.com" target="_blank" rel="noopener" aria-label="Made by SoftApps">
                     <span class="madeby-label">Made by</span>
@@ -756,7 +760,7 @@
             if (langs.indexOf(want) < 0) want = 'en';
             function load() {
                 var s = document.createElement('script');
-                s.src = '/i18n.js?v=2';
+                s.src = '/i18n.js?v=3';
                 document.body.appendChild(s);
             }
             if (want !== document.documentElement.lang.slice(0, 2)) load();

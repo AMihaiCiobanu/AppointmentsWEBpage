@@ -7,7 +7,7 @@
     <meta name="apple-itunes-app" content="app-id=6763657782">
     <title>Appointments &amp; Reports | Randevular ve finans her profesyonel için</title>
     <link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles.css?v=2">
+    <link rel="stylesheet" href="/styles.css?v=3">
     <link rel="stylesheet" href="/home.css?v=2">
     <link rel="icon" type="image/png" href="/assets/appIcon.png">
 
@@ -560,7 +560,7 @@
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false" data-i18n="faq_trial_q">7 günlük denemeden sonra ne olur?</button>
                     <div class="faq-answer">
-                        <p data-i18n-html="faq_trial_a">Hem <strong>Android</strong> hem de <strong>iOS</strong>'ta Ücretsiz planla başlarsınız — ödeme yöntemi yok, süre sınırı yok. Pro'ya abone olduğunuzda ilk 7 gün ücretsizdir; bu 7 gün içinde Google Play / App Store kurallarına göre istediğiniz zaman iptal edebilirsiniz ve ücret alınmaz. İptal ederseniz veya aboneliğiniz biterse, uygulama yalnızca Ücretsiz planda kalır — hiçbir şey kaybolmaz. Randevularınızı, müşterilerinizi ve hizmetlerinizi sonsuza kadar ücretsiz olarak saklarsınız.</p>
+                        <p data-i18n-html="faq_trial_a">Hem <strong>Android</strong> hem de <strong>iOS</strong>'ta Ücretsiz planla başlarsınız — ödeme yöntemi yok, süre sınırı yok. Pro'ya abone olduğunuzda ilk 7 gün ücretsizdir; bu süre bitmeden iptal ederseniz ücret alınmaz. App Store'da deneme bitiminden en az 24 saat önce iptal edin. İptal ederseniz veya aboneliğiniz biterse, uygulama yalnızca Ücretsiz planda kalır — hiçbir şey kaybolmaz. Randevularınızı, müşterilerinizi ve hizmetlerinizi sonsuza kadar ücretsiz olarak saklarsınız.</p>
                     </div>
                 </div>
 
@@ -588,7 +588,7 @@
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false" data-i18n="faq4_q">Verilerim güvende mi? Kim görebilir?</button>
                     <div class="faq-answer">
-                        <p data-i18n="faq4_a">Verileriniz güvenli bir şekilde bulutta saklanır ve cihazlarınız arasında senkronize edilir. Uygulama içinde müşteri listenize veya mali kayıtlarınıza kimse başka erişemez. Face ID ve parmak izi kilidi telefonunuzda uygulamanın başkaları tarafından açılmasını engeller. İstediğiniz zaman tam yedek dışa aktarabilir ve her şeyi silebilirsiniz.</p>
+                        <p data-i18n="faq4_a">Verileriniz güvenli bir şekilde bulutta saklanır ve cihazlarınız arasında senkronize edilir. Diğer kullanıcılar müşteri listenize veya mali kayıtlarınıza erişemez, biz de bunlara bakmayız. Face ID ve parmak izi kilidi telefonunuzda uygulamanın başkaları tarafından açılmasını engeller. İstediğiniz zaman tam yedek dışa aktarabilir ve her şeyi silebilirsiniz.</p>
                     </div>
                 </div>
 
@@ -708,6 +708,10 @@
                     <span data-i18n="footer_company_duns">D-U-N-S: 303152744</span>
                 </p>
             </div>
+            <a class="footer-sal" href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener">
+                <img src="/legal/assets/anpc-sal.png" width="250" height="50" loading="lazy"
+                    alt="ANPC – Soluționarea alternativă a litigiilor">
+            </a>
             <p class="footer-madeby">
                 <a href="https://softsapps.com" target="_blank" rel="noopener" aria-label="Made by SoftApps">
                     <span class="madeby-label">Made by</span>
@@ -756,7 +760,7 @@
             if (langs.indexOf(want) < 0) want = 'en';
             function load() {
                 var s = document.createElement('script');
-                s.src = '/i18n.js?v=2';
+                s.src = '/i18n.js?v=3';
                 document.body.appendChild(s);
             }
             if (want !== document.documentElement.lang.slice(0, 2)) load();

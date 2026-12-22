@@ -20,7 +20,7 @@
     <meta name="twitter:description"
         content="Privacy Policy for Appointments &amp; Reports (iOS &amp; Android) and appointmentsapps.com.">
     <meta name="twitter:image" content="https://appointmentsapps.com/assets/appIcon.png">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
     <link rel="icon" type="image/png" href="assets/appIcon.png">
 
     <!-- Dark mode: apply saved theme before first paint to avoid flash -->
@@ -134,8 +134,9 @@
 
             <div class="text-block">
                 <h2 data-i18n="pp_1_h">1. Data Controller &amp; Developer</h2>
-                <p><span data-i18n="pp_1_p">SOFTAPPS S.R.L. (CUI: 54463640, Reg. Com.: J2026023970005, D-U-N-S:
-                        303152744). For any privacy-related questions,</span> <a href="#" data-contact="privacy"
+                <p><span data-i18n="pp_1_p">Appointments &amp; Reports is developed and published by SOFTAPPS S.R.L.
+                        (CUI: 54463640, Reg. Com.: J2026023970005, D-U-N-S: 303152744), with registered office at
+                        Aleea Sucidava Nr. 2, Iași 700442, Romania. For any privacy-related questions,</span> <a href="#" data-contact="privacy"
                         data-i18n="contact_link">contact us</a> (<a
                         href="mailto:contact@appointmentsapps.com">contact@appointmentsapps.com</a>).</p>
             </div>
@@ -144,17 +145,15 @@
                 <h2 data-i18n="pp_2_h">2. Data we collect</h2>
                 <p data-i18n="pp_2_intro">The app stores data you enter yourself:</p>
                 <ul>
-                    <li data-i18n="pp_2_li1">Clients: name, phone number, email address, birthday, and notes.</li>
+                    <li data-i18n="pp_2_li6">Account: the name, email address and identifier of the Google or Apple account you sign in with. Signing in is required to use the app.</li>
+                    <li data-i18n="pp_2_li1">Clients: name, phone number, email address, birthday, notes, and markers you set (for example, bad client or no-show).</li>
                     <li data-i18n="pp_2_li2">Appointments: date, time, duration, service, price, and notes.</li>
                     <li data-i18n="pp_2_li3">Financial records: income entries and expenses you add manually.</li>
                     <li data-i18n="pp_2_li4">Settings: your preferences, working hours, reminder configurations, and
                         service catalogue.</li>
                     <li data-i18n="pp_2_li5">Device data for booking alerts: a push notification token, your in-app language and your time zone — only while online booking is switched on (see Section 3).</li>
                 </ul>
-                <p data-i18n="pp_2_note">All of this data is created by you and belongs to you. When cloud sync is
-                    disabled, all data stays on
-                    your device and we do not collect, read, or process it. When cloud sync is enabled, data is stored
-                    in your personal Firebase account under your own user ID — see Section 4.</p>
+                <p data-i18n="pp_2_note">All of this data is created by you and belongs to you. While cloud backup is off, we receive no new data about your clients, appointments or money. When cloud backup is on, data is stored in our Firebase project, separated by account — see Section 4.</p>
             </div>
 
             <div class="text-block">
@@ -165,7 +164,7 @@
                     <li data-i18n="pp_3_li1">The app can access your device contacts only when you explicitly tap
                         "Import from Contacts" to
                         create a new client.</li>
-                    <li data-i18n="pp_3_li2">Only the selected contact's name, phone number, and email are used.</li>
+                    <li data-i18n="pp_3_li2">Only the selected contact's name, phone number, email, and birthday (on Android, if saved) are used.</li>
                     <li data-i18n="pp_3_li3">Your full contacts list is never uploaded, stored, or shared.</li>
                 </ul>
                 <h3 style="font-size: 1rem; margin-top: 1rem; margin-bottom: 0.5rem;" data-i18n="pp_3_faceid_h">Biometric lock (Face ID, Touch ID, fingerprint)</h3>
@@ -180,7 +179,7 @@
                     <li data-i18n="pp_3_notif_li1">Used to send appointment reminders and birthday notifications you configure, and to alert you when a client submits an online booking request.</li>
                     <li data-i18n="pp_3_notif_li2">You can disable notifications at any time from your device settings.
                     </li>
-                    <li data-i18n="pp_3_notif_li3">For booking alerts, the app registers your device with Firebase Cloud Messaging and stores a push token, your in-app language and your device's time zone in your Firebase account. This happens only while online booking is switched on, and the token is deleted when you switch online booking or cloud backup off, sign out, or delete your account.</li>
+                    <li data-i18n="pp_3_notif_li3">For booking alerts, the app registers your device with Firebase Cloud Messaging and stores a push token, your in-app language and your device's time zone in our Firebase project, under your account. This happens only while online booking is switched on, and the token is deleted when you switch online booking or cloud backup off, sign out, or delete your account.</li>
                 </ul>
             </div>
 
@@ -190,10 +189,8 @@
                     <li data-i18n="pp_4_li1">Locally on your device — all data is stored on your phone or tablet. The
                         app works fully
                         offline.</li>
-                    <li data-i18n="pp_4_li2">Firebase (Google Cloud) — optional: if you sign in with your Google or
-                        Apple account, your data
-                        is synced to your personal Firebase account under your own user ID. This keeps your data in sync
-                        across your own devices. You can disable this at any time from the app settings.</li>
+                    <li data-i18n="pp_4_li2">Firebase (Google Cloud): with Pro, cloud backup turns on automatically and syncs your data across your devices. You can turn it off at any time in Settings → Cloud backup. Data already uploaded stays in the cloud until you delete your account or ask us to delete it.</li>
+                    <li data-i18n="pp_4_li3">Android backup — if Google backup is on for your phone, Android keeps a copy of the app's data in your Google account. We have no access to it. You can turn it off in your phone's settings.</li>
                 </ul>
             </div>
 
@@ -210,6 +207,7 @@
                         contact form. Subject to Formspree's Privacy Policy.</li>
                     <li data-i18n="pp_5_li4">Apple Push Notification service — delivers booking alerts to your iPhone or iPad. Subject to Apple's Privacy Policy.</li>
                     <li data-i18n="pp_5_li5">Cloudflare (Cloudflare, Inc., USA) — delivers this website and counts visits with Cloudflare Web Analytics, which uses no cookies. Subject to Cloudflare's Privacy Policy.</li>
+                    <li data-i18n="pp_5_li6">Google Play — subscription payments, app integrity checks (Play Integrity, through Firebase App Check) and the review prompt. We do not receive your card details.</li>
                 </ul>
                 <p data-i18n="pp_5_note">No advertising SDKs or data brokers are used.</p>
             </div>
@@ -227,11 +225,11 @@
                     <li data-i18n="pp_ob_li4">Optional note</li>
                 </ul>
                 <p data-i18n="pp_ob_p">This data is submitted directly to Google Cloud under the business owner's
-                    account and is accessible only to the business owner through the app. SOFTAPPS S.R.L. acts as a data
+                    account and is accessible to the business owner through the app. SOFTAPPS S.R.L. acts as a data
                     processor on behalf of the business owner (data controller) for this data. The business owner is
                     responsible for informing their clients about how their data is used. The legal basis for this
                     processing is the performance of a contract (scheduling the requested appointment) under GDPR Art.
-                    6(1)(b). This data is retained until the business owner deletes it from the app. When a request is submitted, the business owner receives a push notification containing the client's name, the selected service and the date and time. It is delivered through Firebase Cloud Messaging (Google) and, on Apple devices, the Apple Push Notification service.</p>
+                    6(1)(b). This data is kept until the business owner deletes their account or asks for its permanent removal. When a request is submitted, the business owner receives a push notification containing the client's name, the selected service and the date and time. It is delivered through Firebase Cloud Messaging (Google) and, on Apple devices, the Apple Push Notification service.</p>
             </div>
 
             <div class="text-block">
@@ -240,8 +238,7 @@
                     <li data-i18n-html="pp_6_li1">We do <strong>NOT</strong> sell your data to anyone.</li>
                     <li data-i18n-html="pp_6_li2">We do <strong>NOT</strong> show ads.</li>
                     <li data-i18n-html="pp_6_li3">We do <strong>NOT</strong> share your data with third parties beyond Firebase (cloud sync and push notifications), Apple (delivery of push notifications on Apple devices), Formspree (website contact form), and Cloudflare (website delivery and visit statistics).</li>
-                    <li data-i18n-html="pp_6_li4">We do <strong>NOT</strong> have access to your appointments, clients,
-                        or financial records.</li>
+                    <li data-i18n-html="pp_6_li4">We do <strong>NOT</strong> look at your appointments, clients, or financial records. Cloud data is kept in our Firebase project, and our access is limited to maintenance, security, and your support requests.</li>
                 </ul>
             </div>
 
@@ -263,9 +260,7 @@
                         time.</li>
                     <li data-i18n-html="pp_9_li2"><strong>Rectification</strong> — edit or correct your data directly in
                         the app.</li>
-                    <li data-i18n-html="pp_9_li3"><strong>Erasure</strong> — delete all local data from the app
-                        settings, or request complete
-                        deletion by contacting us.</li>
+                    <li data-i18n-html="pp_9_li3"><strong>Erasure</strong> — delete your account and all data in Settings → Account → Delete account, or write to us.</li>
                     <li data-i18n-html="pp_9_li4"><strong>Data portability</strong> — export a full copy of your data
                         from the app settings (JSON
                         format), as provided under GDPR Art. 20.</li>
@@ -286,7 +281,7 @@
                 <p data-i18n="pp_10_p">Your data is retained for as long as you use the app. If you delete the app,
                     local data is removed
                     from your device. Cloud data (if sync was enabled) can be deleted from within the app before
-                    uninstalling, or by contacting us.</p>
+                    uninstalling, or by contacting us. Items you delete disappear from the app and the booking page, but stay in the cloud marked as deleted so that they can be restored. They are permanently removed when you delete your account or ask us to at contact@appointmentsapps.com.</p>
             </div>
 
             <div class="text-block">
@@ -303,7 +298,7 @@
 
             <div class="text-block">
                 <h2 data-i18n="pp_13_h">14. Legal basis for processing (GDPR)</h2>
-                <p data-i18n-html="pp_13_p">We process your personal data on the following legal bases under GDPR Art. 6: (a) <strong>Performance of a contract</strong> — the data you enter is necessary to provide the app's core functionality (managing appointments, clients, and financial records); (b) <strong>Legitimate interests</strong> — anonymous analytics (if enabled) help us improve the app, and cookie-free visit statistics help us improve this website. You can object at any time by contacting us.</p>
+                <p data-i18n-html="pp_13_p">We process your personal data on the following legal bases under GDPR Art. 6: (a) <strong>Performance of a contract</strong> — the data you enter is necessary to provide the app's core functionality (managing appointments, clients, and financial records); (b) <strong>Legitimate interests</strong> — cookie-free visit statistics help us improve this website, and integrity checks protect the service from abuse. You can object at any time by contacting us.</p>
             </div>
 
             <div class="text-block">
@@ -377,7 +372,7 @@
             if (langs.indexOf(want) < 0) want = 'en';
             function load() {
                 var s = document.createElement('script');
-                s.src = '/i18n.js?v=2';
+                s.src = '/i18n.js?v=3';
                 document.body.appendChild(s);
             }
             if (want !== document.documentElement.lang.slice(0, 2)) load();
