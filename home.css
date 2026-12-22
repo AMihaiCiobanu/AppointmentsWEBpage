@@ -538,6 +538,8 @@
   letter-spacing: -0.04em;
 }
 
+.pricing .card > .price-note { font-size: 0.8125rem; line-height: 1.5; }
+
 .price small {
   font-size: 1.125rem;
   font-weight: 500;

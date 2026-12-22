@@ -8,7 +8,7 @@
     <title>Appointments &amp; Reports | Записи и финансы для любого специалиста</title>
     <link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css?v=3">
-    <link rel="stylesheet" href="/home.css?v=2">
+    <link rel="stylesheet" href="/home.css?v=3">
     <link rel="icon" type="image/png" href="/assets/appIcon.png">
 
     <!-- SEO -->
@@ -494,7 +494,8 @@
                 <div class="card card-pro">
                     <div class="card-top"><h3 data-i18n="pro_plan">Pro</h3><span class="flag" data-i18n="pro_badge">Самый популярный</span></div>
                     <p class="price">€5.99 <small data-i18n="pro_monthly">/мес</small></p>
-                    <p><span data-i18n="pro_yearly">или €60 / год</span> (<span data-i18n="pro_yearly_save">ЭКОНОМИЯ 17%</span>) · <span data-i18n="pro_trial">7-дневная бесплатная пробная версия</span></p>
+                    <p><span data-i18n="pro_yearly">или €59.99 / год</span> (<span data-i18n="pro_yearly_save">ЭКОНОМИЯ 17%</span>) · <span data-i18n="pro_trial">7-дневная бесплатная пробная версия</span></p>
+                    <p class="price-note" data-i18n="pro_price_note">Итоговая цена с налогами вашей страны указана в магазине до оформления подписки.</p>
                     <ul class="checks">
                         <li data-i18n="pro_f1">Всё из бесплатного плана, плюс:</li>
                         <li data-i18n="pro_f12">Неограниченные записи — без дневного лимита</li>
@@ -760,7 +761,7 @@
             if (langs.indexOf(want) < 0) want = 'en';
             function load() {
                 var s = document.createElement('script');
-                s.src = '/i18n.js?v=4';
+                s.src = '/i18n.js?v=5';
                 document.body.appendChild(s);
             }
             if (want !== document.documentElement.lang.slice(0, 2)) load();

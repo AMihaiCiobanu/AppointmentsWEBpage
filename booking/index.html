@@ -25,7 +25,7 @@
       if (params.get('embed') === '1') document.documentElement.classList.add('embedded');
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
   <link rel="stylesheet" href="./header-bar.css?v=2" />
 </head>
 
@@ -189,8 +189,9 @@
 
           <div style="margin-top: 16px;">
             <label class="field-label" for="client-note" data-i18n="booking_note">Note (optional)</label>
-            <textarea id="client-note" class="input" rows="3" placeholder="Anything we should know?"
+            <textarea id="client-note" class="input" rows="3" aria-describedby="client-note-hint" placeholder="Anything we should know?"
               data-i18n-placeholder="booking_note_placeholder" maxlength="250"></textarea>
+            <p id="client-note-hint" class="field-hint" data-i18n="booking_note_hint">Please don't include medical or health information.</p>
           </div>
 
           <button id="submit-btn" class="btn" type="submit" disabled style="margin-top: 24px;"
@@ -269,7 +270,7 @@
     </p>
   </footer>
 
-  <script src="./i18n-booking.js?v=1"></script>
+  <script src="./i18n-booking.js?v=2"></script>
   <script src="../script.js"></script>
   <script type="module" src="./app.js?v=4"></script>
 </body>
