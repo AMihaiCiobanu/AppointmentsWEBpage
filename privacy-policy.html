@@ -202,9 +202,6 @@
                     <li data-i18n="pp_5_li2">Sign in with Apple (iOS only) — for authentication via Apple ID.
                         Subject to Apple's
                         Privacy Policy.</li>
-                    <li data-i18n="pp_5_li3">Formspree (Formspree Inc., USA) — used to process sign-up requests
-                        submitted via the website
-                        contact form. Subject to Formspree's Privacy Policy.</li>
                     <li data-i18n="pp_5_li4">Apple Push Notification service — delivers booking alerts to your iPhone or iPad. Subject to Apple's Privacy Policy.</li>
                     <li data-i18n="pp_5_li5">Cloudflare (Cloudflare, Inc., USA) — delivers this website and counts visits with Cloudflare Web Analytics, which uses no cookies. Subject to Cloudflare's Privacy Policy.</li>
                     <li data-i18n="pp_5_li6">Google Play — subscription payments, app integrity checks (Play Integrity, through Firebase App Check) and the review prompt. We do not receive your card details.</li>
@@ -237,7 +234,7 @@
                 <ul>
                     <li data-i18n-html="pp_6_li1">We do <strong>NOT</strong> sell your data to anyone.</li>
                     <li data-i18n-html="pp_6_li2">We do <strong>NOT</strong> show ads.</li>
-                    <li data-i18n-html="pp_6_li3">We do <strong>NOT</strong> share your data with third parties beyond Firebase (cloud sync and push notifications), Apple (delivery of push notifications on Apple devices), Formspree (website contact form), and Cloudflare (website delivery and visit statistics).</li>
+                    <li data-i18n-html="pp_6_li3">We do <strong>NOT</strong> share your data with third parties beyond Firebase (cloud sync and push notifications), Apple (delivery of push notifications on Apple devices) and Cloudflare (website delivery and visit statistics).</li>
                     <li data-i18n-html="pp_6_li4">We do <strong>NOT</strong> look at your appointments, clients, or financial records. Cloud data is kept in our Firebase project, and our access is limited to maintenance, security, and your support requests.</li>
                 </ul>
             </div>
@@ -303,11 +300,7 @@
 
             <div class="text-block">
                 <h2 data-i18n="pp_14_h">15. International data transfers</h2>
-                <p data-i18n="pp_14_p">If you enable cloud sync, your data is stored in Firebase (Google Cloud), which
-                    may process data on
-                    servers outside the European Economic Area (EEA), including in the United States. Google complies
-                    with EU data transfer requirements through Standard Contractual Clauses (SCCs). For more
-                    information, see Google's Privacy Policy.</p>
+                <p data-i18n="pp_14_p">Your account details and, when cloud backup or online booking is on, your data are stored in Firebase (Google Cloud) on servers in the United States. Apple and Cloudflare may also process technical data there. Transfers rely on the EU-US Data Privacy Framework, where the provider is certified, or on Standard Contractual Clauses (SCCs). For more information, see Google's Privacy Policy.</p>
             </div>
 
             <div class="text-block">
@@ -315,11 +308,7 @@
                 <ul>
                     <li><span data-i18n="pp_15_li1">If you are located in the EU/EEA, you have the right to lodge a
                             complaint with your local data
-                            protection authority (DPA).</span> As SOFTAPPS S.R.L. is registered in Romania, the
-                        competent
-                        supervisory authority is <strong>ANSPDCP</strong> (Autoritatea Națională de Supraveghere a
-                        Prelucrării Datelor cu Caracter Personal) — <a href="https://www.dataprotection.ro"
-                            target="_blank" rel="noopener">www.dataprotection.ro</a>.</li>
+                            protection authority (DPA).</span> <span data-i18n-html="pp_15_li1b">As SOFTAPPS S.R.L. is registered in Romania, the competent supervisory authority is <strong>ANSPDCP</strong> (Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal) — <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">www.dataprotection.ro</a>.</span></li>
                     <li data-i18n="pp_15_li2">This app is not intended for children under the age of 13. We do not
                         knowingly collect data from
                         children.</li>
@@ -347,6 +336,7 @@
                     <span data-i18n="footer_company_tax">CUI: 54463640</span> |
                     <span data-i18n="footer_company_duns">D-U-N-S: 303152744</span>
                 </p>
+                <p data-i18n="footer_company_address">Registered office: Aleea Sucidava Nr. 2, 700442 Iași, Romania</p>
             </div>
             <p class="footer-madeby">
                 <a href="https://softsapps.com" target="_blank" rel="noopener" aria-label="Made by SoftApps">
@@ -372,7 +362,7 @@
             if (langs.indexOf(want) < 0) want = 'en';
             function load() {
                 var s = document.createElement('script');
-                s.src = '/i18n.js?v=5';
+                s.src = '/i18n.js?v=6';
                 document.body.appendChild(s);
             }
             if (want !== document.documentElement.lang.slice(0, 2)) load();
