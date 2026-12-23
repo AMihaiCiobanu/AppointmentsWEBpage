@@ -402,35 +402,89 @@ function toDayBoundary(dateISO, end = false) {
     : new Date(y, m - 1, d, 0, 0, 0, 0);
 }
 
+const REPEATING_TIME_OFF_RULES = ['daily', 'weekly', 'monthly'];
+
+function startOfDay(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+/** Moves whole calendar days and keeps the clock time, also across a daylight-saving change. */
+function shiftDays(date, days) {
+  const moved = new Date(date);
+  moved.setDate(moved.getDate() + days);
+  return moved;
+}
+
+function daysBetween(from, to) {
+  return Math.round((startOfDay(to) - startOfDay(from)) / 86_400_000);
+}
+
+/** Whether a time off that first starts on `firstDay` starts again on `day`. */
+function timeOffStartsOn(rule, firstDay, day) {
+  const days = daysBetween(firstDay, day);
+  if (days < 0) return false;
+  switch (rule) {
+    case 'daily': return true;
+    case 'weekly': return days % 7 === 0;
+    // A month without that date (the 31st in February) has no occurrence, as in the apps.
+    case 'monthly': return day.getDate() === firstDay.getDate();
+    default: return days === 0;
+  }
+}
+
+/**
+ * The occurrences of a time off that cover `day` (a local midnight), as { isFullDay, start, end }.
+ *
+ * Must agree with the apps: `intervalTimeOffPentruZi` (iOS) and `isDateInRecurrence` (Android).
+ * They differ only for a repeat longer than a day, which neither app's form creates; there this
+ * follows the one that blocks more, so a client never sees an hour the owner sees as closed.
+ */
+function timeOffsOnDay(row, day) {
+  const start = row.dataStart?.toDate?.();
+  const end = row.dataEnd?.toDate?.();
+  if (!start || !end) return [];
+  if ((row.excludedOccurrenceDates || []).some(d => daysBetween(d.toDate(), day) === 0)) return [];
+
+  const repeats = REPEATING_TIME_OFF_RULES.includes(row.repeatRuleRaw);
+  const lastDay = repeats ? row.repeatUntilDate?.toDate?.() : null;
+  if (lastDay && daysBetween(lastDay, day) > 0) return [];
+
+  const occurrences = [];
+  // An occurrence longer than a day also covers the days after the one it starts on.
+  for (let offset = 0; offset <= daysBetween(start, end); offset += 1) {
+    const firstDay = shiftDays(day, -offset);
+    if (!timeOffStartsOn(row.repeatRuleRaw, startOfDay(start), firstDay)) continue;
+    const moved = daysBetween(start, firstDay);
+    occurrences.push({
+      isFullDay: row.isFullDay === true,
+      start: shiftDays(start, moved),
+      end: shiftDays(end, moved)
+    });
+  }
+  return occurrences;
+}
+
 async function loadTimeOffsForDate(dateISO) {
-  const dayStart = toDayBoundary(dateISO, false);
-  const dayEnd = toDayBoundary(dateISO, true);
+  const day = toDayBoundary(dateISO, false);
   // The public copy without the owner's reason, kept by the Cloud Function mirrorPublicTimeOff.
   const colRef = collection(db, `users/${state.uid}/concediiPublice`);
-  const qy = query(colRef, where('dataEnd', '>=', Timestamp.fromDate(dayStart)));
-  const snap = await getDocs(qy);
-  return snap.docs
-    .map(d => d.data())
-    .filter(row => {
-      const start = row.dataStart?.toDate?.();
-      return start && start <= dayEnd;
-    });
+  // A repeating time off is one document with the dates of its first occurrence, usually in the
+  // past, so the date range alone would miss it. Each query filters on a single field, which
+  // Firestore serves without a composite index.
+  const [upcoming, repeating] = await Promise.all([
+    getDocs(query(colRef, where('dataEnd', '>=', Timestamp.fromDate(day)))),
+    getDocs(query(colRef, where('repeatRuleRaw', 'in', REPEATING_TIME_OFF_RULES)))
+  ]);
+  const rows = new Map([...upcoming.docs, ...repeating.docs].map(d => [d.id, d.data()]));
+  return [...rows.values()].flatMap(row => timeOffsOnDay(row, day));
 }
 
 function isFullDayTimeOff(rows) {
-  return rows.some(row => row.isFullDay === true);
+  return rows.some(row => row.isFullDay);
 }
 
 function partialTimeOffBusySlots(rows) {
-  return rows
-    .filter(row => row.isFullDay !== true)
-    .map(row => {
-      const start = row.dataStart?.toDate?.();
-      const end = row.dataEnd?.toDate?.();
-      if (!start || !end) return null;
-      return { start, end };
-    })
-    .filter(Boolean);
+  return rows.filter(row => !row.isFullDay);
 }
 
 async function loadBusySlots(dateISO) {
