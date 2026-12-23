@@ -493,8 +493,8 @@
                 </div>
                 <div class="card card-pro">
                     <div class="card-top"><h3 data-i18n="pro_plan">Pro</h3><span class="flag" data-i18n="pro_badge">Най-популярен</span></div>
-                    <p class="price">€5.99 <small data-i18n="pro_monthly">/месец</small></p>
-                    <p><span data-i18n="pro_yearly">или €59.99 / година</span> (<span data-i18n="pro_yearly_save">СПЕСТИ 17%</span>) · <span data-i18n="pro_trial">7-дневен безплатен пробен период</span></p>
+                    <p class="price"><small data-i18n="pro_from">от</small> €5.99 <small data-i18n="pro_monthly">/месец</small></p>
+                    <p><span data-i18n="pro_yearly">или €59.99 / година</span> · <span data-i18n="pro_trial">7-дневен безплатен пробен период</span></p>
                     <p class="price-note" data-i18n="pro_price_note">Крайната цена с данъците за вашата държава се показва в магазина, преди да се абонирате.</p>
                     <ul class="checks">
                         <li data-i18n="pro_f1">Всичко от Безплатния, плюс:</li>
@@ -762,7 +762,7 @@
             if (langs.indexOf(want) < 0) want = 'en';
             function load() {
                 var s = document.createElement('script');
-                s.src = '/i18n.js?v=7';
+                s.src = '/i18n.js?v=8';
                 document.body.appendChild(s);
             }
             if (want !== document.documentElement.lang.slice(0, 2)) load();
